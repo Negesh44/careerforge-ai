@@ -87,3 +87,27 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 - Default URL: `http://localhost:8000`
 - Health check: `GET http://localhost:8000/health`
 - Interactive docs: `http://localhost:8000/docs`
+
+---
+
+## RAG Career Assistant (Step 11)
+
+CareerForge AI includes a modular **Retrieval-Augmented Generation (RAG) Career Assistant** that grounds placement, DSA, resume, interview, and career advice in curated knowledge documents plus user-scoped CareerForge analytics:
+
+- **Flow:** React (`/career-assistant`) → Spring Boot (`POST /api/career/chat`, JWT-authenticated) → FastAPI (`POST /api/v1/career/chat`) → Query Embedding (`all-MiniLM-L6-v2`) → FAISS Retrieval → Grounded Prompt + Configured LLM → Response with `Sources`
+- **Knowledge Base Structure:** 25 concise Markdown files organized under `ml/knowledge_base/{placement,dsa,resume,interview,career}/`
+- **Ingestion & Chunking Pipeline:** `ml/scripts/ingest_knowledge_base.py` loads and cleans documents, splits into overlapping chunks (`chunk_size=550`, `overlap=100`) with metadata (`document`, `category`, `topic`, `source`, `chunk_index`), encodes with `SentenceTransformer("all-MiniLM-L6-v2")` (`384`-dim normalized vectors), and stores FAISS `IndexFlatIP` (`ml/vector_store/index.faiss`) + `ml/vector_store/metadata.json`.
+- **Retrieval:** Normalized cosine similarity via FAISS (`top_k=5` default) filtering out low-similarity chunks below `RAG_MIN_SCORE` (`0.22`).
+- **Configurable LLM Provider:** Driven by `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, optional `LLM_BASE_URL`, and `LLM_TIMEOUT_SECONDS` (never hardcoded). Returns HTTP `503` gracefully if unconfigured.
+- **Endpoints & Frontend Route:**
+  - FastAPI: `POST /api/v1/career/chat`
+  - Spring Boot (JWT required): `POST /api/career/chat`
+  - Frontend (protected): `/career-assistant`
+- **Environment Variables:** See [`ml/.env.example`](ml/.env.example) (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`, `RAG_TOP_K`, `RAG_MIN_SCORE`, `RAG_VECTOR_STORE_PATH`, `RAG_EMBEDDING_MODEL`) and [`backend/.env.example`](backend/.env.example) (`ML_SERVICE_URL`).
+
+### Rebuild the RAG Knowledge Base Index
+
+```powershell
+cd ml
+.\.venv\Scripts\python.exe scripts\ingest_knowledge_base.py
+```
