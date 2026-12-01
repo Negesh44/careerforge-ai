@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { useAuth } from './context/authContext'
 import { Dashboard } from './pages/Dashboard'
+import { DsaIntelligence } from './pages/DsaIntelligence'
 import { JobMatcher } from './pages/JobMatcher'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
@@ -86,6 +87,14 @@ export function App() {
           element={
             <ProtectedRoute>
               <JobMatcher />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dsa"
+          element={
+            <ProtectedRoute>
+              <DsaIntelligence />
             </ProtectedRoute>
           }
         />

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Briefcase, FileText, Loader2, LogOut, Sparkles } from 'lucide-react'
+import { Briefcase, Code2, FileText, Loader2, LogOut, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/authContext'
 
 export function Dashboard() {
@@ -64,6 +64,13 @@ export function Dashboard() {
           >
             <Briefcase className="h-4 w-4" />
             <span>AI Job Matcher</span>
+          </Link>
+          <Link
+            to="/dsa"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
+          >
+            <Code2 className="h-4 w-4" />
+            <span>DSA Intelligence</span>
           </Link>
         </div>
       </motion.div>

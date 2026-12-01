@@ -156,3 +156,48 @@ Final Match Score = 70% Semantic Similarity + 30% Explicit Skill Match
 - `GET /api/jobs?page=0&size=10` (Public): returns paginated sample job postings (`max size = 20`).
 - `GET /api/jobs/{id}` (Public): returns one sample job posting.
 - `GET /api/jobs/matches?limit=10` (JWT Required): ranks jobs for the authenticated user (`max limit = 20`), returning `matchScore`, `semanticScore`, `skillScore`, `matchingSkills`, `missingSkills`, explanation, and recommendations. Returns HTTP `400` if no resume has been uploaded/analyzed yet, and HTTP `503` if the ML service is unavailable.
+
+## Step 10 — DSA Intelligence
+
+The backend provides DSA progress tracking, topic normalization, weakness scoring, readiness analytics, weekly trend tracking, and deterministic practice recommendations without modifying the existing Supabase schema.
+
+> **Disclaimer:** DSA weakness and readiness scores are CareerForge analytical metrics, not scientifically validated assessments.
+
+### DSA Data Model & Limitations
+
+- **`dsa_progress` table (`DsaProgress` entity):** Existing Supabase schema stores per-user, per-topic aggregates (`problems_solved`, `problems_attempted`, `accuracy`, `average_time`, `updated_at`) with `UNIQUE (user_id, topic)`.
+- **Per-problem attempt tracking:** Individual problem records (`problemName`, `topic`, `difficulty`, `solved`, `attempts`, `timeTakenMinutes`, `solvedAt`) are stored in memory inside `DsaService` per authenticated user while topic aggregates are simultaneously upserted into `dsa_progress`. If the server restarts or only aggregate rows exist in `dsa_progress`, analytics gracefully fall back to the persisted topic aggregates (difficulty breakdown and weekly trends require recorded problem attempts).
+
+### Controlled Topic & Difficulty Taxonomy (`DsaTaxonomy`)
+
+- **19 canonical topics:** `Arrays`, `Strings`, `Two Pointers`, `Sliding Window`, `Hashing`, `Stack`, `Queue`, `Linked List`, `Binary Search`, `Recursion`, `Backtracking`, `Trees`, `BST`, `Heap / Priority Queue`, `Graphs`, `Greedy`, `Dynamic Programming`, `Bit Manipulation`, `Sorting`.
+- Aliases (e.g., `DP`, `DynamicProgramming`, `hashmap`, `pq`, `bfs`) normalize to canonical names; invalid topics or difficulties throw HTTP `400` (`InvalidDsaInputException`).
+- Difficulties normalize to `EASY`, `MEDIUM`, or `HARD`.
+
+### Weakness & Readiness Formulas (`DsaAnalyticsService`)
+
+- **Topic Weakness Score (`0–100`):**
+  - Solve failure penalty (`45 * (1 - solveRate)`)
+  - Time penalty (`25 * min(avgTime / 60, 1)`)
+  - Attempt penalty (`15 * min(max(avgAttempts - 1, 0) / 3, 1)`)
+  - Recency penalty (`8` if no activity in last 14 days)
+  - Low-volume penalty (`7 * (1 - min(solved / 5, 1))`)
+  - Easy-only plateau penalty (`8` when >= 3 solved in topic and all are `EASY`)
+  - Classification: `STRONG` (< 35), `MODERATE` (35–64), `WEAK` (>= 65)
+- **DSA Readiness Score (`0–100`):**
+  - Volume solved (`25 * min(solved / 100, 1)`)
+  - Overall solve rate (`20 * (solveRate / 100)`)
+  - Difficulty progression (`12 * min(medium / 35, 1)` + `8 * min(hard / 15, 1)`)
+  - Topic coverage (`15 * min(distinctSolvedTopics / 10, 1)`)
+  - Recent consistency (`10 * min(activeDaysLast14 / 7, 1)`)
+  - Speed efficiency (`10 * (1 - min(max(avgTime - 15, 0) / 45, 1))`)
+  - Readiness levels: `0–39 BEGINNER`, `40–59 DEVELOPING`, `60–79 GOOD`, `80–100 STRONG`.
+
+### DSA Endpoints (All JWT Required, User-Scoped)
+
+- `POST /api/dsa/problems`: records a problem attempt (`problemName`, `topic`, `difficulty`, `solved`, `attempts >= 1`, `timeTakenMinutes >= 0`), updates `dsa_progress`, and returns HTTP `201`.
+- `GET /api/dsa/problems?topic=&difficulty=&solved=`: lists problem records for the authenticated user with optional topic, difficulty, and solved filters.
+- `GET /api/dsa/summary`: returns total/solved counts, Easy/Medium/Hard solved counts, solve rate, average time, streak days, DSA readiness score, readiness level, and weak topics.
+- `GET /api/dsa/topics`: returns per-topic metrics, weakness score, and `STRONG`/`MODERATE`/`WEAK` classification.
+- `GET /api/dsa/recommendations`: returns prioritized deterministic recommendations (`HIGH`/`MEDIUM`/`LOW`, topic, target difficulty, problem count, reason, and actionable advice).
+- `GET /api/dsa/trends`: returns Monday-anchored weekly problem solved counts and average completion time.
