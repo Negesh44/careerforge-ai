@@ -9,4 +9,5 @@ joblib==1.6.0
 matplotlib==3.11.2
 seaborn==0.13.2
 sentence-transformers==6.3.0
+faiss-cpu==1.16.0
 httpx

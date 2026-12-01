@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { useAuth } from './context/authContext'
+import { CareerAssistant } from './pages/CareerAssistant'
 import { Dashboard } from './pages/Dashboard'
 import { DsaIntelligence } from './pages/DsaIntelligence'
 import { JobMatcher } from './pages/JobMatcher'
@@ -95,6 +96,14 @@ export function App() {
           element={
             <ProtectedRoute>
               <DsaIntelligence />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/career-assistant"
+          element={
+            <ProtectedRoute>
+              <CareerAssistant />
             </ProtectedRoute>
           }
         />

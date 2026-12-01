@@ -229,3 +229,31 @@ cd ml
   - Response: `{"similarity_score": 0.0–1.0, "match_percentage": 0.0–100.0}` calculated as clamped cosine similarity `max(0.0, min(1.0, cosine(profile_emb, job_emb)))` × `100`.
   - Returns HTTP `503` (`{"message": "Job matching model is currently unavailable"}`) if the transformer model is unavailable.
 
+---
+
+## 17. Career Assistant RAG (`ml/src/rag/` & `ml/vector_store/`)
+
+### Architecture
+
+1. **Knowledge Base (`ml/knowledge_base/`):** 25 curated Markdown documents across `placement/`, `dsa/`, `resume/`, `interview/`, and `career/`.
+2. **Chunking & Ingestion (`ml/scripts/ingest_knowledge_base.py`):** Loads and cleans Markdown docs, splits them into overlapping context windows (`chunk_size=550`, `overlap=100`) with metadata (`document`, `category`, `topic`, `source`, `chunk_index`), embeds once via `SentenceTransformer('all-MiniLM-L6-v2')` (`384`-dim L2-normalized vectors), and writes FAISS `IndexFlatIP` (`ml/vector_store/index.faiss`) + `ml/vector_store/metadata.json`.
+3. **Retrieval:** Encodes user query with the shared `all-MiniLM-L6-v2` model, performs cosine similarity retrieval (`top_k=5` default), and filters out low-relevance matches below `RAG_MIN_SCORE` (`0.22`).
+4. **Grounded Prompt & Configurable LLM (`ml/src/rag/llm_client.py`):** Builds grounded prompts distinguishing general career guidance from supplied CareerForge user analytics. LLM provider is driven strictly by environment variables (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, optional `LLM_BASE_URL`); if unconfigured, `/api/v1/career/chat` fails gracefully with HTTP `503`.
+
+### Rebuild Knowledge Base Index
+
+```powershell
+cd ml
+.\.venv\Scripts\python.exe scripts\ingest_knowledge_base.py
+```
+
+### RAG Endpoint & Environment Variables
+
+- **Endpoint:** `POST /api/v1/career/chat`
+  - Request: `{"message": "...", "top_k": 5, "history": [...], "user_context": {...}}`
+  - Response: `{"answer": "...", "sources": [{"document": "...", "topic": "...", "category": "...", "source": "...", "score": 0.82}]}`
+- **Environment Variables (`ml/.env.example`):**
+  - `LLM_PROVIDER` (`openai`, `openai_compatible`, `groq`, `gemini`, `anthropic`, or `ollama`)
+  - `LLM_MODEL`, `LLM_API_KEY`, optional `LLM_BASE_URL`, `LLM_TIMEOUT_SECONDS`
+  - `RAG_TOP_K`, `RAG_MIN_SCORE`, `RAG_VECTOR_STORE_PATH`, `RAG_EMBEDDING_MODEL`
+

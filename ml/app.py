@@ -2,8 +2,10 @@
 
 from contextlib import asynccontextmanager
 import logging
+import os
 from pathlib import Path
 import sys
+from typing import Literal
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,6 +18,13 @@ if str(ML_ROOT) not in sys.path:
 
 from src.job_matcher import JobMatcherService, MatcherUnavailableError  # noqa: E402
 from src.ml_service import ModelUnavailableError, PlacementReadinessService  # noqa: E402
+from src.rag.llm_client import LlmClient, LlmConfigurationError, LlmProviderError  # noqa: E402
+from src.rag.rag_service import RagService  # noqa: E402
+from src.rag.vector_store import (  # noqa: E402
+    DEFAULT_EMBEDDING_MODEL,
+    RagVectorStore,
+    VectorStoreUnavailableError,
+)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("careerforge.ml")
@@ -90,6 +99,62 @@ class HealthResponse(BaseModel):
     model: str
     matcher: str
     matcher_status: str
+    rag_status: str = "DOWN"
+    llm_configured: bool = False
+
+
+class ChatTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=2000)
+
+
+class UserCareerContext(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dsa_readiness_score: int | None = Field(default=None, ge=0, le=100)
+    dsa_readiness_level: str | None = Field(default=None, max_length=40)
+    weak_dsa_topics: list[str] = Field(default_factory=list, max_length=20)
+    resume_ats_score: float | None = Field(default=None, ge=0.0, le=100.0)
+    skills: list[str] = Field(default_factory=list, max_length=50)
+    matched_job_roles: list[str] = Field(default_factory=list, max_length=10)
+    placement_readiness_status: str | None = Field(default=None, max_length=40)
+    placement_readiness_score: float | None = Field(default=None, ge=0.0, le=100.0)
+    projects_summary: str | None = Field(default=None, max_length=500)
+
+
+class CareerChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(..., min_length=1, max_length=2000, description="User question.")
+    top_k: int = Field(default=5, ge=1, le=10, description="Maximum number of retrieved knowledge chunks.")
+    history: list[ChatTurn] = Field(default_factory=list, max_length=10, description="Recent conversation turns.")
+    user_context: UserCareerContext | None = Field(
+        default=None,
+        description="Optional minimal CareerForge analytics summary scoped to the current user.",
+    )
+
+    @field_validator("message")
+    @classmethod
+    def message_must_not_be_blank(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Message must not be empty")
+        return stripped
+
+
+class RagSourceResponse(BaseModel):
+    document: str
+    topic: str
+    category: str
+    source: str
+    score: float
+
+
+class CareerChatResponse(BaseModel):
+    answer: str
+    sources: list[RagSourceResponse]
 
 
 @asynccontextmanager
@@ -108,6 +173,44 @@ async def lifespan(application: FastAPI):
             matcher_service.load()
         except MatcherUnavailableError as exc:
             logger.error("Startup failed to load Job Matcher model: %s", exc)
+
+    rag_service = getattr(application.state, "rag_service", None)
+    if rag_service is None:
+        raw_store_path = os.getenv("RAG_VECTOR_STORE_PATH", str(ML_ROOT / "vector_store")).strip()
+        store_path = Path(raw_store_path)
+        if not store_path.is_absolute():
+            store_path = (ML_ROOT / store_path).resolve()
+        embed_model_name = os.getenv("RAG_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL).strip() or DEFAULT_EMBEDDING_MODEL
+        raw_top_k = os.getenv("RAG_TOP_K", "5").strip()
+        raw_min_score = os.getenv("RAG_MIN_SCORE", "0.22").strip()
+        default_top_k = int(raw_top_k) if raw_top_k.isdigit() else 5
+        try:
+            min_score = float(raw_min_score)
+        except ValueError:
+            min_score = 0.22
+
+        shared_model = (
+            matcher_service._model
+            if matcher_service.is_loaded and matcher_service.model_name == embed_model_name
+            else None
+        )
+        vector_store = RagVectorStore(
+            vector_store_dir=store_path,
+            model_name=embed_model_name,
+            embedding_model=shared_model,
+        )
+        try:
+            vector_store.load_index()
+        except VectorStoreUnavailableError as exc:
+            logger.warning("RAG vector store unavailable at startup: %s", exc)
+
+        rag_service = RagService(
+            vector_store=vector_store,
+            llm_client=LlmClient(),
+            default_top_k=max(1, min(10, default_top_k)),
+            min_score=min_score,
+        )
+        application.state.rag_service = rag_service
 
     yield
 
@@ -149,6 +252,33 @@ async def handle_matcher_unavailable(_request: Request, exc: MatcherUnavailableE
     )
 
 
+@app.exception_handler(VectorStoreUnavailableError)
+async def handle_vector_store_unavailable(_request: Request, exc: VectorStoreUnavailableError) -> JSONResponse:
+    logger.error("RAG vector store unavailable: %s", exc)
+    return JSONResponse(
+        status_code=503,
+        content={"message": "Career knowledge base index is currently unavailable"},
+    )
+
+
+@app.exception_handler(LlmConfigurationError)
+async def handle_llm_not_configured(_request: Request, exc: LlmConfigurationError) -> JSONResponse:
+    logger.warning("RAG LLM provider not configured: %s", exc)
+    return JSONResponse(
+        status_code=503,
+        content={"message": "Career Assistant LLM provider is not configured"},
+    )
+
+
+@app.exception_handler(LlmProviderError)
+async def handle_llm_provider_error(_request: Request, exc: LlmProviderError) -> JSONResponse:
+    logger.error("RAG LLM provider error: %s", exc)
+    return JSONResponse(
+        status_code=502,
+        content={"message": "Unable to generate a response from the configured LLM provider"},
+    )
+
+
 @app.exception_handler(Exception)
 async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
     logger.exception("Unexpected error in ML service: %s", type(exc).__name__)
@@ -166,13 +296,18 @@ async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResp
 )
 def health_check(request: Request) -> HealthResponse:
     matcher_service: JobMatcherService | None = getattr(request.app.state, "job_matcher_service", None)
+    rag_service: RagService | None = getattr(request.app.state, "rag_service", None)
     matcher_up = bool(matcher_service and matcher_service.is_loaded)
+    rag_up = bool(rag_service and rag_service.is_ready)
+    llm_ok = bool(rag_service and rag_service.is_llm_configured)
     return HealthResponse(
         status="UP",
         service="CareerForge ML Service",
         model="placement_readiness_xgb",
         matcher="all-MiniLM-L6-v2",
         matcher_status="UP" if matcher_up else "DOWN",
+        rag_status="UP" if rag_up else "DOWN",
+        llm_configured=llm_ok,
     )
 
 
@@ -212,3 +347,30 @@ def match_job_endpoint(
 
     result = matcher_service.match(payload.profile_text, payload.job_description)
     return JobMatchResponse(**result)
+
+
+@app.post(
+    "/api/v1/career/chat",
+    response_model=CareerChatResponse,
+    tags=["Career Assistant RAG"],
+    summary="Answer a placement or career question using RAG",
+    description="Retrieves grounded CareerForge knowledge chunks via FAISS and generates an answer with the configured LLM.",
+)
+def career_chat_endpoint(
+    payload: CareerChatRequest,
+    request: Request,
+) -> CareerChatResponse:
+    rag_service: RagService | None = getattr(request.app.state, "rag_service", None)
+    if rag_service is None:
+        raise VectorStoreUnavailableError("Career knowledge base service is unavailable")
+
+    history = [turn.model_dump() for turn in payload.history]
+    user_context = payload.user_context.model_dump(exclude_none=True) if payload.user_context else None
+
+    result = rag_service.chat(
+        message=payload.message,
+        top_k=payload.top_k,
+        history=history,
+        user_context=user_context,
+    )
+    return CareerChatResponse(**result)

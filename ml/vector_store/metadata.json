@@ -1,0 +1,719 @@
+{
+  "model_name": "all-MiniLM-L6-v2",
+  "dimension": 384,
+  "chunk_count": 89,
+  "chunks": [
+    {
+      "text": "# AI and Machine Learning Engineer Roles\n\n## What Hiring Teams Look For in AI/ML Candidates\n\nAI and Machine Learning roles expect a blend of classical ML foundations, Python software engineering, evaluation discipline, and practical LLM/RAG integration skills.\n\n## Core Skill Pillars",
+      "document": "career/ai-ml-roles.md",
+      "category": "Career",
+      "topic": "AI and Machine Learning Engineer Roles",
+      "source": "Career / AI and Machine Learning Engineer Roles",
+      "chunk_index": 0
+    },
+    {
+      "text": "engineering, evaluation discipline, and practical LLM/RAG integration skills.\n\n## Core Skill Pillars\n\n- **Machine Learning Foundations:** Supervised learning (linear/logistic regression, random forests, XGBoost/gradient boosting), feature engineering, data leakage prevention, class imbalance handling, and held-out evaluation (`Precision`, `Recall`, `F1`, `ROC-AUC`).\n- **Python ML Ecosystem:** `NumPy`, `Pandas`, `Scikit-learn`, `PyTorch`, `Hugging Face Transformers`, and `Sentence Transformers`.",
+      "document": "career/ai-ml-roles.md",
+      "category": "Career",
+      "topic": "AI and Machine Learning Engineer Roles",
+      "source": "Career / AI and Machine Learning Engineer Roles",
+      "chunk_index": 1
+    },
+    {
+      "text": "mPy`, `Pandas`, `Scikit-learn`, `PyTorch`, `Hugging Face Transformers`, and `Sentence Transformers`.\n- **LLM & RAG Engineering:** Document chunking, dense embeddings, vector similarity search (`FAISS`), grounded prompt design, evaluation against hallucinations, and FastAPI inference APIs.\n- **Production Discipline:** Serving models once at startup, input schema validation, graceful degradation when external LLM providers fail, and clean separation between training and inference.\n\n## AI/ML Interview Preparation Checklist",
+      "document": "career/ai-ml-roles.md",
+      "category": "Career",
+      "topic": "AI and Machine Learning Engineer Roles",
+      "source": "Career / AI and Machine Learning Engineer Roles",
+      "chunk_index": 2
+    },
+    {
+      "text": "fail, and clean separation between training and inference.\n\n## AI/ML Interview Preparation Checklist\n\n1. Be ready to explain bias-variance trade-off, cross-validation, overfitting controls, and why specific metrics fit imbalanced data.\n2. Explain your ML/RAG projects end-to-end: data preprocessing, leakage checks, vector retrieval design, and latency/cost trade-offs.\n3. Keep DSA skills sharp\u2014most AI/ML engineering loops still include coding rounds in Python.",
+      "document": "career/ai-ml-roles.md",
+      "category": "Career",
+      "topic": "AI and Machine Learning Engineer Roles",
+      "source": "Career / AI and Machine Learning Engineer Roles",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Cloud and DevOps Engineer Roles\n\n## Core Responsibilities\n\nCloud and DevOps engineers bridge software development and reliable production operations through automation, infrastructure reproducibility, security hygiene, and observability.\n\n## Key Skills to Build\n\n- **Linux & Networking Basics:** Shell scripting, process inspection, ports, DNS, TLS/HTTPS, reverse proxies, and firewall fundamentals.",
+      "document": "career/cloud-and-devops-roles.md",
+      "category": "Career",
+      "topic": "Cloud and DevOps Engineer Roles",
+      "source": "Career / Cloud and DevOps Engineer Roles",
+      "chunk_index": 0
+    },
+    {
+      "text": "ll scripting, process inspection, ports, DNS, TLS/HTTPS, reverse proxies, and firewall fundamentals.\n- **Containers & Orchestration:** Writing lean `Dockerfile` builds, multi-stage images, `Docker Compose` local stacks, and Kubernetes basics (pods, deployments, services, health probes).\n- **CI/CD Pipelines:** Automated build, lint, test, and deployment workflows using GitHub Actions.\n- **Cloud Platforms & IaC:** Core compute, object storage, managed databases, IAM least-privilege policies, and declarative Infrastructure as Code (`Terraform`).",
+      "document": "career/cloud-and-devops-roles.md",
+      "category": "Career",
+      "topic": "Cloud and DevOps Engineer Roles",
+      "source": "Career / Cloud and DevOps Engineer Roles",
+      "chunk_index": 1
+    },
+    {
+      "text": "naged databases, IAM least-privilege policies, and declarative Infrastructure as Code (`Terraform`).\n- **Observability:** Structured JSON logs, health check endpoints (`/health`), metrics, and safe secret management via environment variables rather than `.env` files in Git.",
+      "document": "career/cloud-and-devops-roles.md",
+      "category": "Career",
+      "topic": "Cloud and DevOps Engineer Roles",
+      "source": "Career / Cloud and DevOps Engineer Roles",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Data Analyst and Data Scientist Roles\n\n## Comparing Data Analyst vs Data Scientist Tracks\n\n- **Data Analyst:** Focuses on SQL querying, data cleaning, KPI definition, statistical summaries, dashboards, and translating metrics into business recommendations.\n- **Data Scientist:** Adds predictive modeling, hypothesis testing, A/B experimentation, causal reasoning, and deeper Python statistical/ML workflows.\n\n## Essential Technical Skills",
+      "document": "career/data-roles.md",
+      "category": "Career",
+      "topic": "Data Analyst and Data Scientist Roles",
+      "source": "Career / Data Analyst and Data Scientist Roles",
+      "chunk_index": 0
+    },
+    {
+      "text": "tation, causal reasoning, and deeper Python statistical/ML workflows.\n\n## Essential Technical Skills\n\n1. **SQL Mastery:** Window functions (`ROW_NUMBER`, `RANK`, `LAG`/`LEAD`), CTEs, aggregations, joins, and query optimization.\n2. **Python for Data:** `Pandas` transformations, missing-value analysis, `NumPy`, and exploratory visualization (`Matplotlib`, `Seaborn`).\n3. **Statistics & Experimentation:** Probability distributions, confidence intervals, p-values, A/B testing pitfalls, and correlation vs causation.",
+      "document": "career/data-roles.md",
+      "category": "Career",
+      "topic": "Data Analyst and Data Scientist Roles",
+      "source": "Career / Data Analyst and Data Scientist Roles",
+      "chunk_index": 1
+    },
+    {
+      "text": "y distributions, confidence intervals, p-values, A/B testing pitfalls, and correlation vs causation.\n4. **Communication:** Presenting insights clearly with concise charts and concrete caveats (such as synthetic vs real-world sample bias).\n\n## Portfolio Guidance\n\nShowcase datasets cleaned from messy inputs, reproducible notebooks/scripts, clear evaluation metrics, and honest limitation notes.",
+      "document": "career/data-roles.md",
+      "category": "Career",
+      "topic": "Data Analyst and Data Scientist Roles",
+      "source": "Career / Data Analyst and Data Scientist Roles",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Placement and Job Application Strategy\n\n## Focused Application Strategy Over Mass Spraying\n\nSubmitting generic resumes to hundreds of listings produces low callback rates. Targeted preparation anchored around skill alignment and readiness metrics improves conversion meaningfully.\n\n## Actionable Application Workflow",
+      "document": "career/job-application-strategy.md",
+      "category": "Career",
+      "topic": "Placement and Job Application Strategy",
+      "source": "Career / Placement and Job Application Strategy",
+      "chunk_index": 0
+    },
+    {
+      "text": "lignment and readiness metrics improves conversion meaningfully.\n\n## Actionable Application Workflow\n\n1. **Audit Skill Gaps First:** Compare your verified resume skills against target roles (`Software Engineer`, `AI/ML Engineer`, `Data Scientist`, `Cloud Engineer`). Identify top missing skills and close critical gaps through focused mini-projects or coursework.\n2. **Align Your Resume to the Role:** Highlight projects and skills matching that specific track near the top of your resume while keeping descriptions truthful and verifiable.",
+      "document": "career/job-application-strategy.md",
+      "category": "Career",
+      "topic": "Placement and Job Application Strategy",
+      "source": "Career / Placement and Job Application Strategy",
+      "chunk_index": 1
+    },
+    {
+      "text": "that specific track near the top of your resume while keeping descriptions truthful and verifiable.\n3. **Maintain Practice Consistency:** Keep a steady DSA streak across mixed topics and ensure Medium-difficulty problems are comfortable before technical loops.\n4. **Track Readiness Signals Iteratively:** Improve weak areas flagged by ATS checks, job match gaps, and DSA topic analytics before peak placement drives.",
+      "document": "career/job-application-strategy.md",
+      "category": "Career",
+      "topic": "Placement and Job Application Strategy",
+      "source": "Career / Placement and Job Application Strategy",
+      "chunk_index": 2
+    },
+    {
+      "text": "k areas flagged by ATS checks, job match gaps, and DSA topic analytics before peak placement drives.\n5. **Apply Selectively & Follow Up:** Combine campus placement channels, company career portals, and thoughtful networking with clear project links.",
+      "document": "career/job-application-strategy.md",
+      "category": "Career",
+      "topic": "Placement and Job Application Strategy",
+      "source": "Career / Placement and Job Application Strategy",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Software Engineering Roles\n\n## Overview of SWE, Backend, and Full-Stack Tracks\n\nSoftware Engineering roles evaluate algorithmic problem solving, modular code design, API craftsmanship, database modeling, automated testing, and reliable debugging.\n\n## Core Skills Expected for Entry-Level Software Engineers",
+      "document": "career/software-engineering-roles.md",
+      "category": "Career",
+      "topic": "Software Engineering Roles",
+      "source": "Career / Software Engineering Roles",
+      "chunk_index": 0
+    },
+    {
+      "text": "tomated testing, and reliable debugging.\n\n## Core Skills Expected for Entry-Level Software Engineers\n\n- **Programming Depth:** Proficiency in at least one strongly typed or mainstream language such as Java, Python, C++, TypeScript, or Go.\n- **Backend Engineering:** REST API design, authentication/authorization (`JWT`, session management), relational databases (`PostgreSQL`/`MySQL`, indexing, transactions), validation, and clean layered service architecture.",
+      "document": "career/software-engineering-roles.md",
+      "category": "Career",
+      "topic": "Software Engineering Roles",
+      "source": "Career / Software Engineering Roles",
+      "chunk_index": 1
+    },
+    {
+      "text": "(`PostgreSQL`/`MySQL`, indexing, transactions), validation, and clean layered service architecture.\n- **Frontend Engineering (Full-Stack / Frontend):** Component architecture with React/TypeScript, state management, responsive CSS/Tailwind, form validation, and error handling.\n- **Software Craftsmanship:** Git workflows, unit & integration testing (`JUnit`, `MockMvc`, `Pytest`), logging, and clean environment-driven configuration.\n\n## Before Applying for Software Engineering Jobs",
+      "document": "career/software-engineering-roles.md",
+      "category": "Career",
+      "topic": "Software Engineering Roles",
+      "source": "Career / Software Engineering Roles",
+      "chunk_index": 2
+    },
+    {
+      "text": "gging, and clean environment-driven configuration.\n\n## Before Applying for Software Engineering Jobs\n\n1. Ensure your resume shows strong DSA problem-solving consistency alongside 2 substantial engineering projects.\n2. Verify your GitHub repositories have clear READMEs, tests, and zero committed secrets.\n3. Practice medium-level DSA problems across `Arrays`, `Trees`, `Graphs`, `Binary Search`, and `Dynamic Programming`.",
+      "document": "career/software-engineering-roles.md",
+      "category": "Career",
+      "topic": "Software Engineering Roles",
+      "source": "Career / Software Engineering Roles",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Arrays and Strings\n\n## Why Arrays & Strings Appear in Almost Every Interview\n\nArrays and Strings test indexing accuracy, boundary handling, time/space trade-offs, and your ability to reduce O(n^2) brute force into O(n) or O(n log n) passes.\n\n## High-Frequency Patterns\n\n- **Prefix Sums & Difference Arrays:** Precompute running sums (`prefix[i]`) to answer subarray-sum queries in O(1), or combine with a hash map to count subarrays matching a target sum `k`.",
+      "document": "dsa/arrays-and-strings.md",
+      "category": "DSA",
+      "topic": "Arrays and Strings",
+      "source": "DSA / Arrays and Strings",
+      "chunk_index": 0
+    },
+    {
+      "text": "barray-sum queries in O(1), or combine with a hash map to count subarrays matching a target sum `k`.\n- **Kadane's Algorithm:** Maintain local best vs global best when solving maximum subarray sum problems in O(n) time and O(1) space.\n- **In-Place Array Manipulation:** Cyclic sort, Dutch National Flag partitioning, matrix traversal/rotation, and running suffix products.\n- **String Frequency & Anagrams:** Use fixed-size 26-element arrays or hash maps for character counts, palindrome checks, and substring matching.\n\n## Practice Guidance",
+      "document": "dsa/arrays-and-strings.md",
+      "category": "DSA",
+      "topic": "Arrays and Strings",
+      "source": "DSA / Arrays and Strings",
+      "chunk_index": 1
+    },
+    {
+      "text": "or hash maps for character counts, palindrome checks, and substring matching.\n\n## Practice Guidance\n\nStart by coding clean O(n^2) verification first, state its complexity aloud, then identify redundant recomputation (prefix sums, hash lookup, or sorting) to optimize. Always check empty inputs, single-element arrays, negative numbers, and integer overflow.",
+      "document": "dsa/arrays-and-strings.md",
+      "category": "DSA",
+      "topic": "Arrays and Strings",
+      "source": "DSA / Arrays and Strings",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Dynamic Programming (DP)\n\n## Systematic Approach to Solving DP Problems\n\nDynamic Programming applies when a problem exhibits **overlapping subproblems** and **optimal substructure**. Break every DP problem into four explicit steps:\n\n1. **Define State:** State clearly in words what `dp[i]` or `dp[i][j]` represents (e.g., \"minimum cost to reach step `i`\" or \"LCS length of prefixes `s[0..i]` and `t[0..j]`\").\n2. **Identify Base Cases:** Empty prefix, single element, zero capacity, or out-of-bounds boundaries.",
+      "document": "dsa/dynamic-programming.md",
+      "category": "DSA",
+      "topic": "Dynamic Programming (DP)",
+      "source": "DSA / Dynamic Programming (DP)",
+      "chunk_index": 0
+    },
+    {
+      "text": ". **Identify Base Cases:** Empty prefix, single element, zero capacity, or out-of-bounds boundaries.\n3. **Write State Transition (Recurrence):** Express `dp[state]` using smaller subproblems.\n4. **Determine Computation Order & Space Optimization:** Convert top-down memoization into bottom-up tabulation, then compress 2D rows to 1D if each row only depends on the previous row.",
+      "document": "dsa/dynamic-programming.md",
+      "category": "DSA",
+      "topic": "Dynamic Programming (DP)",
+      "source": "DSA / Dynamic Programming (DP)",
+      "chunk_index": 1
+    },
+    {
+      "text": "into bottom-up tabulation, then compress 2D rows to 1D if each row only depends on the previous row.\n\n## Core DP Categories to Practice\n- **1D Linear DP:** Climbing Stairs, House Robber, Coin Change, Word Break, Longest Increasing Subsequence.\n- **Grid DP:** Unique Paths, Minimum Path Sum, Maximal Square.\n- **Knapsack / Subsequence DP:** Partition Equal Subset Sum (0/1 Knapsack), Unbounded Knapsack, Longest Common Subsequence, Edit Distance.\n- **Stock / Interval DP:** Buy & Sell Stock with state machines, Burst Balloons.",
+      "document": "dsa/dynamic-programming.md",
+      "category": "DSA",
+      "topic": "Dynamic Programming (DP)",
+      "source": "DSA / Dynamic Programming (DP)",
+      "chunk_index": 2
+    },
+    {
+      "text": "nce, Edit Distance.\n- **Stock / Interval DP:** Buy & Sell Stock with state machines, Burst Balloons.\n\nIf you struggle with DP, solve 5 Easy/Medium 1D problems with top-down recursion + memoization first before writing bottom-up loops.",
+      "document": "dsa/dynamic-programming.md",
+      "category": "DSA",
+      "topic": "Dynamic Programming (DP)",
+      "source": "DSA / Dynamic Programming (DP)",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Graphs\n\n## Representations & Traversals\n- Use adjacency lists for sparse graphs (`O(V + E)` space) and maintain a `visited` set before enqueuing in BFS to prevent duplicate queue entries.\n- **BFS:** Shortest path on unweighted graphs, grid distance (`Rotting Oranges`, `Word Ladder`), bipartite check.\n- **DFS:** Connected components, flood fill (`Number of Islands`), cycle detection on directed graphs (3-color state: unvisited, visiting, visited).",
+      "document": "dsa/graphs.md",
+      "category": "DSA",
+      "topic": "Graphs",
+      "source": "DSA / Graphs",
+      "chunk_index": 0
+    },
+    {
+      "text": "mber of Islands`), cycle detection on directed graphs (3-color state: unvisited, visiting, visited).\n\n## Core Graph Algorithms\n- **Topological Sort (Kahn's BFS with In-Degree or Postorder DFS):** Dependency resolution and scheduling (`Course Schedule I & II`).\n- **Union-Find (Disjoint Set Union):** Path compression + union by rank/size for dynamic connectivity, cycle detection in undirected graphs, and Kruskal's MST.",
+      "document": "dsa/graphs.md",
+      "category": "DSA",
+      "topic": "Graphs",
+      "source": "DSA / Graphs",
+      "chunk_index": 1
+    },
+    {
+      "text": "nion by rank/size for dynamic connectivity, cycle detection in undirected graphs, and Kruskal's MST.\n- **Shortest Path:** Dijkstra's algorithm with a min-heap for non-negative edge weights (`O((V + E) log V)`), Bellman-Ford when negative edges exist.",
+      "document": "dsa/graphs.md",
+      "category": "DSA",
+      "topic": "Graphs",
+      "source": "DSA / Graphs",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Greedy and Heap / Priority Queue\n\n## Greedy Algorithms\nGreedy algorithms make a locally optimal choice at each step with the goal of reaching a global optimum. Always verify whether greedy is valid (or whether DP is needed because local choices block better global states).",
+      "document": "dsa/greedy-and-heaps.md",
+      "category": "DSA",
+      "topic": "Greedy and Heap / Priority Queue",
+      "source": "DSA / Greedy and Heap / Priority Queue",
+      "chunk_index": 0
+    },
+    {
+      "text": "whether greedy is valid (or whether DP is needed because local choices block better global states).\n\n- **Interval Problems:** Sort by end time (`Non-overlapping Intervals`, `Minimum Arrows`) or start time (`Merge Intervals`).\n- **Jump & Reachability:** Track `farthestReach` greedily (`Jump Game I & II`).\n- **Gas Station / Scheduling:** Validate exchange property on small counterexamples before coding.",
+      "document": "dsa/greedy-and-heaps.md",
+      "category": "DSA",
+      "topic": "Greedy and Heap / Priority Queue",
+      "source": "DSA / Greedy and Heap / Priority Queue",
+      "chunk_index": 1
+    },
+    {
+      "text": ".\n- **Gas Station / Scheduling:** Validate exchange property on small counterexamples before coding.\n\n## Heap / Priority Queue\n- **Top-K Elements:** Use a min-heap of size `k` for K largest elements (`O(n log k)`), or a max-heap of size `k` for K smallest elements.\n- **K-Way Merge & Scheduling:** Merge K sorted lists, Task Scheduler, Meeting Rooms II (min-heap tracking earliest ending meeting).\n- **Two Heaps:** Max-heap for lower half + min-heap for upper half to maintain streaming median in `O(log n)` per insert.",
+      "document": "dsa/greedy-and-heaps.md",
+      "category": "DSA",
+      "topic": "Greedy and Heap / Priority Queue",
+      "source": "DSA / Greedy and Heap / Priority Queue",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Hashing, Stack, and Queue\n\n## Hashing\n- **Use Cases:** O(1) average lookup for complements (`Two Sum`), deduplication, grouping (`Group Anagrams`), and tracking longest consecutive sequences.\n- **Prefix + Map:** Store earliest index of a prefix sum/state to find longest subarray matching a target condition.",
+      "document": "dsa/hashing-stack-queue.md",
+      "category": "DSA",
+      "topic": "Hashing, Stack, and Queue",
+      "source": "DSA / Hashing, Stack, and Queue",
+      "chunk_index": 0
+    },
+    {
+      "text": ":** Store earliest index of a prefix sum/state to find longest subarray matching a target condition.\n\n## Stack & Monotonic Stack\n- **Standard Stack:** Balanced parentheses, expression evaluation, undo history, and iterative DFS.\n- **Monotonic Stack:** Maintains strictly increasing or decreasing values (`Next Greater Element`, `Daily Temperatures`, `Largest Rectangle in Histogram`). Each element is pushed and popped at most once -> O(n).",
+      "document": "dsa/hashing-stack-queue.md",
+      "category": "DSA",
+      "topic": "Hashing, Stack, and Queue",
+      "source": "DSA / Hashing, Stack, and Queue",
+      "chunk_index": 1
+    },
+    {
+      "text": "ratures`, `Largest Rectangle in Histogram`). Each element is pushed and popped at most once -> O(n).\n\n## Queue & Monotonic Deque\n- **Queue (FIFO):** Breadth-First Search (BFS) level traversal in trees/graphs and multi-source shortest steps on unweighted grids.\n- **Monotonic Deque:** Tracks sliding-window maximum or minimum in O(n) amortized time.",
+      "document": "dsa/hashing-stack-queue.md",
+      "category": "DSA",
+      "topic": "Hashing, Stack, and Queue",
+      "source": "DSA / Hashing, Stack, and Queue",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Linked List and Binary Search\n\n## Linked List Patterns\n- **Dummy Head Node:** Simplifies edge cases when inserting or deleting at the head (`Merge Two Sorted Lists`, `Remove Nth Node From End`).\n- **In-Place Reversal:** Track `prev`, `curr`, and `next` pointers carefully; practice reversing full lists and k-groups.\n- **Floyd's Cycle Detection:** Fast pointer moves 2 steps, slow moves 1 step; detects cycles in O(1) space and locates cycle entry.",
+      "document": "dsa/linked-list-and-binary-search.md",
+      "category": "DSA",
+      "topic": "Linked List and Binary Search",
+      "source": "DSA / Linked List and Binary Search",
+      "chunk_index": 0
+    },
+    {
+      "text": "Fast pointer moves 2 steps, slow moves 1 step; detects cycles in O(1) space and locates cycle entry.\n\n## Binary Search Patterns\n- **Standard & Bound Search:** Classic `left <= right` vs boundary search (`lower_bound` / first true predicate).\n- **Rotated Sorted Arrays:** Determine which half `[left..mid]` or `[mid..right]` is sorted before discarding half the search space.",
+      "document": "dsa/linked-list-and-binary-search.md",
+      "category": "DSA",
+      "topic": "Linked List and Binary Search",
+      "source": "DSA / Linked List and Binary Search",
+      "chunk_index": 1
+    },
+    {
+      "text": "ermine which half `[left..mid]` or `[mid..right]` is sorted before discarding half the search space.\n- **Binary Search on Answer Space:** When feasibility `canAchieve(x)` is monotonic over an answer range (`Koko Eating Bananas`, `Capacity To Ship Packages`, `Split Array Largest Sum`), binary search the answer in O(log(range) * check).",
+      "document": "dsa/linked-list-and-binary-search.md",
+      "category": "DSA",
+      "topic": "Linked List and Binary Search",
+      "source": "DSA / Linked List and Binary Search",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Trees and Binary Search Trees (BST)\n\n## Core Tree Traversals\n- **DFS (Preorder, Inorder, Postorder):** Recursive or explicit stack traversal. Postorder is ideal for bottom-up aggregates such as tree height, subtree sums, balanced-tree checks, and tree diameter.\n- **BFS (Level-Order Traversal):** Queue-based traversal processing `levelSize = queue.size()` nodes per depth (`Right Side View`, `Zigzag Level Order`).",
+      "document": "dsa/trees-and-bst.md",
+      "category": "DSA",
+      "topic": "Trees and Binary Search Trees (BST)",
+      "source": "DSA / Trees and Binary Search Trees (BST)",
+      "chunk_index": 0
+    },
+    {
+      "text": "sal processing `levelSize = queue.size()` nodes per depth (`Right Side View`, `Zigzag Level Order`).\n\n## Essential Tree Problems\n- Lowest Common Ancestor (LCA) in binary tree vs BST.\n- Serialize / deserialize binary trees, construct tree from preorder + inorder traversals.\n- Maximum path sum (tracking single-branch return vs global split path).",
+      "document": "dsa/trees-and-bst.md",
+      "category": "DSA",
+      "topic": "Trees and Binary Search Trees (BST)",
+      "source": "DSA / Trees and Binary Search Trees (BST)",
+      "chunk_index": 1
+    },
+    {
+      "text": "order + inorder traversals.\n- Maximum path sum (tracking single-branch return vs global split path).\n\n## Binary Search Tree (BST) Invariant\n- Inorder traversal of a valid BST yields keys in strictly sorted order.\n- Enforce `[minBound, maxBound]` intervals top-down when validating a BST rather than checking only immediate children.",
+      "document": "dsa/trees-and-bst.md",
+      "category": "DSA",
+      "topic": "Trees and Binary Search Trees (BST)",
+      "source": "DSA / Trees and Binary Search Trees (BST)",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Two Pointers and Sliding Window\n\n## Pattern Recognition\n\nBoth patterns shrink nested loops over linear sequences down to O(n) linear scans.\n\n### Two Pointers\n- **Opposite Ends (`left`, `right`):** Best on sorted arrays (`Two Sum II`, `3Sum`, `Container With Most Water`, `Trapping Rain Water`). Move whichever pointer improves or preserves the invariant.\n- **Fast & Slow Pointers:** In-place deduplication, moving zeroes, partitioning elements, and cycle detection.",
+      "document": "dsa/two-pointers-and-sliding-window.md",
+      "category": "DSA",
+      "topic": "Two Pointers and Sliding Window",
+      "source": "DSA / Two Pointers and Sliding Window",
+      "chunk_index": 0
+    },
+    {
+      "text": "Slow Pointers:** In-place deduplication, moving zeroes, partitioning elements, and cycle detection.\n\n### Sliding Window\n- **Fixed-Size Window:** Maintain window state as `right` expands and `right - k` leaves (e.g., max sum subarray of size `k`).\n- **Variable-Size Window:** Expand `right` to include elements; shrink `left` in a `while` loop whenever the window constraint is violated (longest substring without repeating characters) or satisfied (minimum window substring).\n\n## Common Pitfalls",
+      "document": "dsa/two-pointers-and-sliding-window.md",
+      "category": "DSA",
+      "topic": "Two Pointers and Sliding Window",
+      "source": "DSA / Two Pointers and Sliding Window",
+      "chunk_index": 1
+    },
+    {
+      "text": "substring without repeating characters) or satisfied (minimum window substring).\n\n## Common Pitfalls\n\n- Updating answer before shrinking vs after shrinking the window invariant.\n- Forgetting to decrement frequency counts cleanly when `left` advances.",
+      "document": "dsa/two-pointers-and-sliding-window.md",
+      "category": "DSA",
+      "topic": "Two Pointers and Sliding Window",
+      "source": "DSA / Two Pointers and Sliding Window",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Behavioral and HR Interview Preparation\n\n## Purpose of Behavioral & HR Rounds\n\nHiring teams use behavioral questions to evaluate ownership, teamwork, communication maturity, learning agility, and genuine interest in engineering work.\n\n## High-Frequency Questions to Prepare",
+      "document": "interview/behavioral-and-hr.md",
+      "category": "Interview",
+      "topic": "Behavioral and HR Interview Preparation",
+      "source": "Interview / Behavioral and HR Interview Preparation",
+      "chunk_index": 0
+    },
+    {
+      "text": "learning agility, and genuine interest in engineering work.\n\n## High-Frequency Questions to Prepare\n\n1. **Tell me about yourself:** Keep to 60\u201390 seconds: current degree/role -> 2 strongest technical experiences/projects -> why you are excited about this engineering role.\n2. **Challenging Technical Bug or Failure:** Focus on root-cause debugging, what you changed in code/tests, and what engineering habit you adopted afterward.",
+      "document": "interview/behavioral-and-hr.md",
+      "category": "Interview",
+      "topic": "Behavioral and HR Interview Preparation",
+      "source": "Interview / Behavioral and HR Interview Preparation",
+      "chunk_index": 1
+    },
+    {
+      "text": "t-cause debugging, what you changed in code/tests, and what engineering habit you adopted afterward.\n3. **Team Conflict or Disagreement:** Emphasize objective trade-offs, listening to your teammate's viewpoint, testing/benchmarking, and reaching a respectful team decision.\n4. **Tight Deadline / Ownership:** Explain how you scoped MVP requirements, communicated risks early, and delivered reliably without sacrificing core correctness.",
+      "document": "interview/behavioral-and-hr.md",
+      "category": "Interview",
+      "topic": "Behavioral and HR Interview Preparation",
+      "source": "Interview / Behavioral and HR Interview Preparation",
+      "chunk_index": 2
+    },
+    {
+      "text": "requirements, communicated risks early, and delivered reliably without sacrificing core correctness.\n\n## Preparation Checklist\n- Prepare 4\u20135 authentic stories from projects, internships, or hackathons that can adapt to different behavioral prompts.\n- Keep answers under 2 minutes unless the interviewer asks follow-up questions.\n- Always prepare 2\u20133 thoughtful questions for the interviewer about engineering workflow, mentorship, or technical challenges on the team.",
+      "document": "interview/behavioral-and-hr.md",
+      "category": "Interview",
+      "topic": "Behavioral and HR Interview Preparation",
+      "source": "Interview / Behavioral and HR Interview Preparation",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Communication Tips for Technical & Placement Interviews\n\n## Clear Technical Communication Habits\n\nStrong engineering communication can turn a borderline technical performance into a clear hire.\n\n1. **Signpost Your Thinking:** Start complex answers with a one-sentence summary before diving into details (\"I see two ways to solve this; I recommend the hash-map approach for O(n) time...\").",
+      "document": "interview/communication-tips.md",
+      "category": "Interview",
+      "topic": "Communication Tips for Technical & Placement Interviews",
+      "source": "Interview / Communication Tips for Technical & Placement Interviews",
+      "chunk_index": 0
+    },
+    {
+      "text": "g into details (\"I see two ways to solve this; I recommend the hash-map approach for O(n) time...\").\n2. **Use Precise Terminology:** Distinguish clearly between latency vs throughput, authentication vs authorization, synchronous vs asynchronous processing, and correlation vs causation.\n3. **Respond Constructively to Hints:** If an interviewer points out an edge case or hints at optimization, acknowledge it positively (\"Good catch\u2014that fails on empty input; let me handle that guard first\") rather than getting defensive.",
+      "document": "interview/communication-tips.md",
+      "category": "Interview",
+      "topic": "Communication Tips for Technical & Placement Interviews",
+      "source": "Interview / Communication Tips for Technical & Placement Interviews",
+      "chunk_index": 1
+    },
+    {
+      "text": "ood catch\u2014that fails on empty input; let me handle that guard first\") rather than getting defensive.\n4. **Be Honest About Unknowns:** Never bluff when you do not know a framework detail. State what you know clearly and explain how you would reason about or investigate it.\n5. **Pace & Conciseness:** Pause briefly after finishing an explanation to let the interviewer ask follow-ups instead of over-explaining tangential topics.",
+      "document": "interview/communication-tips.md",
+      "category": "Interview",
+      "topic": "Communication Tips for Technical & Placement Interviews",
+      "source": "Interview / Communication Tips for Technical & Placement Interviews",
+      "chunk_index": 2
+    },
+    {
+      "text": "# The STAR Method for Interview Storytelling\n\n## What Is STAR?\n\nThe **STAR** framework keeps behavioral and project answers structured, concise, and concrete instead of rambling:\n\n- **S \u2014 Situation (15%):** Briefly establish context\u2014the project, team size, timeline, or technical setting.\n- **T \u2014 Task (15%):** State your specific goal, constraint, or ownership responsibility.",
+      "document": "interview/star-method.md",
+      "category": "Interview",
+      "topic": "The STAR Method for Interview Storytelling",
+      "source": "Interview / The STAR Method for Interview Storytelling",
+      "chunk_index": 0
+    },
+    {
+      "text": "al setting.\n- **T \u2014 Task (15%):** State your specific goal, constraint, or ownership responsibility.\n- **A \u2014 Action (50%):** Walk through the concrete steps *you* took (architectural decisions, debugging techniques, collaboration, code/test changes). Use \"I\" for your own actions, even in team settings.\n- **R \u2014 Result (20%):** Share the verifiable outcome\u2014reliability gained, test pass verification, latency/workflow improvement, or lesson applied going forward.\n\n## Example Application (Technical Debugging)",
+      "document": "interview/star-method.md",
+      "category": "Interview",
+      "topic": "The STAR Method for Interview Storytelling",
+      "source": "Interview / The STAR Method for Interview Storytelling",
+      "chunk_index": 1
+    },
+    {
+      "text": "workflow improvement, or lesson applied going forward.\n\n## Example Application (Technical Debugging)\n\n- *Situation:* During our placement tracker project integration, frontend API calls broke intermittently when backend validation returned structured errors.\n- *Task:* I needed to make API error handling consistent and prevent silent UI crashes.\n- *Action:* I standardized Spring Boot `@RestControllerAdvice` error payloads (`message`, `fieldErrors`), updated Axios error extraction, and added WebMvc tests for invalid inputs.",
+      "document": "interview/star-method.md",
+      "category": "Interview",
+      "topic": "The STAR Method for Interview Storytelling",
+      "source": "Interview / The STAR Method for Interview Storytelling",
+      "chunk_index": 2
+    },
+    {
+      "text": "message`, `fieldErrors`), updated Axios error extraction, and added WebMvc tests for invalid inputs.\n- *Result:* All validation failures displayed clear user messages and automated controller tests verified every error branch.",
+      "document": "interview/star-method.md",
+      "category": "Interview",
+      "topic": "The STAR Method for Interview Storytelling",
+      "source": "Interview / The STAR Method for Interview Storytelling",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Technical Interview Preparation\n\n## Structuring Coding & Technical Interviews\n\nTechnical interviews test problem-solving clarity, coding correctness, CS fundamentals, and collaboration under uncertainty\u2014not silent speed typing.\n\n## Step-by-Step Coding Round Protocol\n\n1. **Clarify Constraints & Examples (2\u20133 min):** Confirm input ranges, duplicates, null/empty inputs, sortedness, and expected return types. Walk through one small example manually.",
+      "document": "interview/technical-interview-prep.md",
+      "category": "Interview",
+      "topic": "Technical Interview Preparation",
+      "source": "Interview / Technical Interview Preparation",
+      "chunk_index": 0
+    },
+    {
+      "text": ", null/empty inputs, sortedness, and expected return types. Walk through one small example manually.\n2. **Propose Brute Force First:** Briefly state the naive approach and its Big-O time/space complexity so the interviewer sees a working baseline.\n3. **Optimize & Agree Before Coding:** Identify bottlenecks and explain your chosen pattern (`Hash Map`, `Sliding Window`, `Binary Search`, `BFS`, or `DP`) clearly before writing code.\n4. **Write Clean, Modular Code:** Use descriptive variable names and helper functions; narrate intent succinctly.",
+      "document": "interview/technical-interview-prep.md",
+      "category": "Interview",
+      "topic": "Technical Interview Preparation",
+      "source": "Interview / Technical Interview Preparation",
+      "chunk_index": 1
+    },
+    {
+      "text": "ean, Modular Code:** Use descriptive variable names and helper functions; narrate intent succinctly.\n5. **Dry-Run & Edge Cases:** Trace your code line-by-line on a normal case and edge cases (empty, size 1, duplicates) before declaring it finished.\n\n## Core CS Topics Beyond Coding\n- **DBMS:** Primary/foreign keys, B-Tree indexes, normalization, transactions & isolation levels, JOIN vs subquery SQL practice.\n- **OS & Concurrency:** Threads vs processes, mutex/semaphore, deadlock conditions, virtual memory/paging.",
+      "document": "interview/technical-interview-prep.md",
+      "category": "Interview",
+      "topic": "Technical Interview Preparation",
+      "source": "Interview / Technical Interview Preparation",
+      "chunk_index": 2
+    },
+    {
+      "text": "& Concurrency:** Threads vs processes, mutex/semaphore, deadlock conditions, virtual memory/paging.\n- **Networks & Backend:** HTTP status codes, REST principles, JWT authentication, caching basics.",
+      "document": "interview/technical-interview-prep.md",
+      "category": "Interview",
+      "topic": "Technical Interview Preparation",
+      "source": "Interview / Technical Interview Preparation",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Aptitude Preparation\n\n## Role of Aptitude in Campus & Entry-Level Hiring\n\nMany technical campus drives and entry-level software assessments start with a timed screening test that combines quantitative aptitude, logical reasoning, verbal ability, and basic coding MCQs. Strong coding skills alone cannot compensate if a screening cutoff is missed.\n\n## Core Topics to Cover",
+      "document": "placement/aptitude-preparation.md",
+      "category": "Placement",
+      "topic": "Aptitude Preparation",
+      "source": "Placement / Aptitude Preparation",
+      "chunk_index": 0
+    },
+    {
+      "text": "rong coding skills alone cannot compensate if a screening cutoff is missed.\n\n## Core Topics to Cover\n\n### Quantitative Aptitude\n- Percentages, Profit & Loss, Ratio & Proportion, Averages\n- Time & Work, Pipes & Cisterns, Time, Speed & Distance\n- Permutations & Combinations, Probability\n- Number Systems, Divisibility, Modular Arithmetic\n\n### Logical & Data Interpretation\n- Seating arrangements, blood relations, syllogisms, and pattern series\n- Bar charts, tables, and percentage growth interpretation under time pressure",
+      "document": "placement/aptitude-preparation.md",
+      "category": "Placement",
+      "topic": "Aptitude Preparation",
+      "source": "Placement / Aptitude Preparation",
+      "chunk_index": 1
+    },
+    {
+      "text": "s, and pattern series\n- Bar charts, tables, and percentage growth interpretation under time pressure\n\n## Practical Preparation Strategy\n\n1. Practice 20\u201330 timed questions daily rather than long passive study sessions.\n2. Track accuracy separately from speed; eliminate silly arithmetic errors first before pushing speed.\n3. Learn mental shortcuts (fraction-to-percentage equivalents, estimation, elimination) to save seconds per question.\n4. Review mistakes weekly and keep a short formula sheet for high-frequency topics.",
+      "document": "placement/aptitude-preparation.md",
+      "category": "Placement",
+      "topic": "Aptitude Preparation",
+      "source": "Placement / Aptitude Preparation",
+      "chunk_index": 2
+    },
+    {
+      "text": "# 30-Day DSA Preparation Plan\n\n## Structured 4-Week Schedule\n\nA focused 30-day DSA plan works best when paired with timed problem solving (25\u201345 minutes per problem before checking hints) and spaced revision of missed problems.\n\n### Week 1: Core Linear Patterns\n- **Days 1\u20133:** `Arrays` and `Strings` (prefix sums, Kadane's algorithm, frequency counting)\n- **Days 4\u20135:** `Two Pointers` and `Sliding Window` (fixed & variable window invariants)\n- **Days 6\u20137:** `Hashing` and `Sorting` (custom comparators, merge intervals, hash lookups)",
+      "document": "placement/dsa-30-day-plan.md",
+      "category": "Placement",
+      "topic": "30-Day DSA Preparation Plan",
+      "source": "Placement / 30-Day DSA Preparation Plan",
+      "chunk_index": 0
+    },
+    {
+      "text": "ariants)\n- **Days 6\u20137:** `Hashing` and `Sorting` (custom comparators, merge intervals, hash lookups)\n\n### Week 2: Stacks, Queues, Linked Lists, Binary Search\n- **Days 8\u201310:** `Stack` and `Queue` (monotonic stack, next greater element, BFS queues)\n- **Days 11\u201312:** `Linked List` (fast/slow pointers, cycle detection, in-place reversal)\n- **Days 13\u201314:** `Binary Search` (lower/upper bound, rotated arrays, binary search on answer)",
+      "document": "placement/dsa-30-day-plan.md",
+      "category": "Placement",
+      "topic": "30-Day DSA Preparation Plan",
+      "source": "Placement / 30-Day DSA Preparation Plan",
+      "chunk_index": 1
+    },
+    {
+      "text": "rsal)\n- **Days 13\u201314:** `Binary Search` (lower/upper bound, rotated arrays, binary search on answer)\n\n### Week 3: Recursion, Trees, Heaps, Greedy\n- **Days 15\u201316:** `Recursion` and `Backtracking` (subsets, permutations, pruning)\n- **Days 17\u201319:** `Trees` and `BST` (DFS, BFS level-order, LCA, diameter, BST validation)\n- **Days 20\u201321:** `Heap / Priority Queue` and `Greedy` (Top-K elements, scheduling, k-way merge)",
+      "document": "placement/dsa-30-day-plan.md",
+      "category": "Placement",
+      "topic": "30-Day DSA Preparation Plan",
+      "source": "Placement / 30-Day DSA Preparation Plan",
+      "chunk_index": 2
+    },
+    {
+      "text": "on)\n- **Days 20\u201321:** `Heap / Priority Queue` and `Greedy` (Top-K elements, scheduling, k-way merge)\n\n### Week 4: Graphs, Dynamic Programming, Mock Sets\n- **Days 22\u201324:** `Graphs` (BFS/DFS, cycle detection, topological sort, Dijkstra, Union-Find)\n- **Days 25\u201328:** `Dynamic Programming` (1D state transitions, knapsack, LCS, grid DP)\n- **Days 29\u201330:** Timed mixed-topic practice (2\u20133 Medium problems in 60\u201375 minutes) and weak-topic review.",
+      "document": "placement/dsa-30-day-plan.md",
+      "category": "Placement",
+      "topic": "30-Day DSA Preparation Plan",
+      "source": "Placement / 30-Day DSA Preparation Plan",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Placement Roadmap\n\n## Core Pillars of Technical Placement Preparation\n\nA structured placement roadmap balances five core pillars over several months:\n\n1. **Data Structures and Algorithms (DSA):** Build consistent daily problem-solving habits across Arrays, Strings, Trees, Graphs, Binary Search, and Dynamic Programming. Focus on understanding patterns rather than memorizing solutions.",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 0
+    },
+    {
+      "text": "y Search, and Dynamic Programming. Focus on understanding patterns rather than memorizing solutions.\n2. **Core Computer Science Fundamentals:** Revise Object-Oriented Programming, Operating Systems (processes, threads, deadlocks, memory management), Database Management Systems (normalization, indexing, ACID, SQL queries), and Computer Networks (TCP/UDP, HTTP/HTTPS, DNS).",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 1
+    },
+    {
+      "text": "tems (normalization, indexing, ACID, SQL queries), and Computer Networks (TCP/UDP, HTTP/HTTPS, DNS).\n3. **Projects & Practical Engineering:** Maintain two to three well-documented projects with clean Git history, deployed demos where possible, and clear architectural trade-offs you can explain in interviews.\n4. **Resume & ATS Optimization:** Keep your resume concise (typically one page for freshers), cleanly formatted, quantified with measurable results, and aligned with the target role's core technical skills.",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 2
+    },
+    {
+      "text": "atted, quantified with measurable results, and aligned with the target role's core technical skills.\n5. **Aptitude & Mock Practice:** Practice quantitative, logical, and verbal timed tests to clear online screening rounds, alongside structured behavioral and technical mock interviews.\n\n## Phased Timeline",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 3
+    },
+    {
+      "text": "screening rounds, alongside structured behavioral and technical mock interviews.\n\n## Phased Timeline\n\n- **Months 1\u20132 (Foundation):** Strengthen one primary programming language (Java, Python, or C++), master core DSA patterns (`Arrays`, `Hashing`, `Two Pointers`, `Sliding Window`, `Linked List`, `Trees`), and complete one end-to-end full-stack or ML project.",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 4
+    },
+    {
+      "text": "s`, `Sliding Window`, `Linked List`, `Trees`), and complete one end-to-end full-stack or ML project.\n- **Months 3\u20134 (Depth & Breadth):** Practice Medium-difficulty DSA problems under time limits, study `Graphs` and `Dynamic Programming`, finish a second major project, and optimize your resume for ATS compatibility.\n- **Final Month (Interview Readiness):** Run timed mixed-topic DSA sets, revise CS core notes, practice STAR-format behavioral stories, and target applications matched to your actual skill profile.",
+      "document": "placement/placement-roadmap.md",
+      "category": "Placement",
+      "topic": "Placement Roadmap",
+      "source": "Placement / Placement Roadmap",
+      "chunk_index": 5
+    },
+    {
+      "text": "# Project Preparation\n\n## What Makes a Strong Placement Project\n\nInterviewers use your projects to evaluate real engineering maturity beyond textbook syntax. Two solid end-to-end projects are much stronger than five shallow tutorial clones.\n\n## Checklist for Major Projects\n\n- **Clear Problem Statement:** Explain what problem the application solves and who benefits from it.",
+      "document": "placement/project-preparation.md",
+      "category": "Placement",
+      "topic": "Project Preparation",
+      "source": "Placement / Project Preparation",
+      "chunk_index": 0
+    },
+    {
+      "text": "- **Clear Problem Statement:** Explain what problem the application solves and who benefits from it.\n- **Architecture & Trade-Offs:** Be ready to diagram the frontend, backend APIs, database schema, authentication flow, and external services, and explain why you chose a specific database, framework, or caching approach.\n- **Code Quality & Security:** Include input validation, authentication/authorization checks, structured error handling, environment-based configuration (no hardcoded secrets), and automated tests.",
+      "document": "placement/project-preparation.md",
+      "category": "Placement",
+      "topic": "Project Preparation",
+      "source": "Placement / Project Preparation",
+      "chunk_index": 1
+    },
+    {
+      "text": "uctured error handling, environment-based configuration (no hardcoded secrets), and automated tests.\n- **Measurable Impact:** Record concrete details such as response latency improvements, dataset size, model evaluation metrics, or test coverage when authentic.\n\n## Preparing for Project Walkthroughs in Interviews",
+      "document": "placement/project-preparation.md",
+      "category": "Placement",
+      "topic": "Project Preparation",
+      "source": "Placement / Project Preparation",
+      "chunk_index": 2
+    },
+    {
+      "text": "ation metrics, or test coverage when authentic.\n\n## Preparing for Project Walkthroughs in Interviews\n\n1. Prepare a crisp 90-second overview: problem, stack, your exact contribution, and key challenge solved.\n2. Expect deep follow-up questions on database indexing, API failure handling, authentication edge cases, and scaling bottlenecks.\n3. Ensure every repository has a clear `README.md` with setup instructions and architecture notes.",
+      "document": "placement/project-preparation.md",
+      "category": "Placement",
+      "topic": "Project Preparation",
+      "source": "Placement / Project Preparation",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Action Verbs and Measurable Achievements\n\n## Writing Strong Resume Bullets\n\nWeak resume bullets describe responsibilities (\"Worked on backend APIs\"). Strong bullets use the **Action + Technology + Outcome** formula:\n\n- *Before:* \"Responsible for building REST APIs for student portal.\"\n- *After:* \"Engineered 12 JWT-authenticated Spring Boot REST endpoints backed by PostgreSQL, reducing manual onboarding steps across student workflows.\"\n\n## High-Signal Engineering Action Verbs",
+      "document": "resume/action-verbs-and-metrics.md",
+      "category": "Resume",
+      "topic": "Action Verbs and Measurable Achievements",
+      "source": "Resume / Action Verbs and Measurable Achievements",
+      "chunk_index": 0
+    },
+    {
+      "text": "reducing manual onboarding steps across student workflows.\"\n\n## High-Signal Engineering Action Verbs\n\n- **Building:** Architected, Engineered, Implemented, Built, Designed, Developed\n- **Optimization:** Optimized, Accelerated, Reduced, Streamlined, Consolidated, Automated\n- **Data & ML:** Trained, Evaluated, Fine-tuned, Extracted, Indexed, Benchmarked\n- **Quality & Ops:** Tested, Containerized, Deployed, Monitored, Refactored, Integrated\n\n## Quantifying Results Authentically",
+      "document": "resume/action-verbs-and-metrics.md",
+      "category": "Resume",
+      "topic": "Action Verbs and Measurable Achievements",
+      "source": "Resume / Action Verbs and Measurable Achievements",
+      "chunk_index": 1
+    },
+    {
+      "text": "ed, Containerized, Deployed, Monitored, Refactored, Integrated\n\n## Quantifying Results Authentically\n\n- Latency or runtime reduction (e.g., caching or query optimization results you actually measured)\n- Dataset size, model evaluation metrics (`F1`, `ROC-AUC`, `RMSE` on held-out sets)\n- Test coverage or endpoint/module scope (e.g., \"Added 20+ unit and WebMvc security tests\")\n- Never fabricate metrics; use honest concrete engineering scope when production traffic numbers do not exist.",
+      "document": "resume/action-verbs-and-metrics.md",
+      "category": "Resume",
+      "topic": "Action Verbs and Measurable Achievements",
+      "source": "Resume / Action Verbs and Measurable Achievements",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Resume ATS Optimization\n\n## How Applicant Tracking Systems (ATS) Read Resumes\n\nATS parsers extract plain text from uploaded PDFs and match section headers, job titles, skills, and quantified experience against a role description. Visual clutter often breaks text extraction.\n\n## High-Impact ATS Rules",
+      "document": "resume/ats-optimization.md",
+      "category": "Resume",
+      "topic": "Resume ATS Optimization",
+      "source": "Resume / Resume ATS Optimization",
+      "chunk_index": 0
+    },
+    {
+      "text": "e against a role description. Visual clutter often breaks text extraction.\n\n## High-Impact ATS Rules\n\n1. **Use a Text-Based PDF:** Never upload scanned image PDFs or heavily stylized Canva graphics where text cannot be selected or extracted cleanly.\n2. **Stick to a Single-Column Layout:** Multi-column tables, text boxes, icons, and progress bars frequently scramble reading order during automated parsing.",
+      "document": "resume/ats-optimization.md",
+      "category": "Resume",
+      "topic": "Resume ATS Optimization",
+      "source": "Resume / Resume ATS Optimization",
+      "chunk_index": 1
+    },
+    {
+      "text": "es, text boxes, icons, and progress bars frequently scramble reading order during automated parsing.\n3. **Use Standard Section Headings:** Use clear headings such as `Summary`, `Skills`, `Experience`, `Projects`, `Education`, and `Certifications`.\n4. **Mirror Relevant Job Keywords:** Align authentic terminology from target job descriptions (e.g., `Spring Boot`, `REST APIs`, `PostgreSQL`, `React`, `Docker`, `Scikit-learn`) without keyword stuffing.",
+      "document": "resume/ats-optimization.md",
+      "category": "Resume",
+      "topic": "Resume ATS Optimization",
+      "source": "Resume / Resume ATS Optimization",
+      "chunk_index": 2
+    },
+    {
+      "text": "pring Boot`, `REST APIs`, `PostgreSQL`, `React`, `Docker`, `Scikit-learn`) without keyword stuffing.\n5. **Include Essential Contact Details:** Provide email, phone number, GitHub, and LinkedIn cleanly in plain text at the top (avoid placing contact info inside PDF headers/footers that some parsers skip).\n6. **Avoid First-Person Pronouns & Generic Clich\u00e9s:** Replace vague phrases like \"hardworking team player\" with specific tools, features built, and verifiable outcomes.",
+      "document": "resume/ats-optimization.md",
+      "category": "Resume",
+      "topic": "Resume ATS Optimization",
+      "source": "Resume / Resume ATS Optimization",
+      "chunk_index": 3
+    },
+    {
+      "text": "# Projects and Skills Section Best Practices\n\n## Optimizing the Skills Section\n\n- Group skills into readable buckets rather than a single unformatted comma dump.\n- List only technologies you can genuinely discuss or code with during a technical interview.\n- Match standard canonical naming (`TypeScript`, `PostgreSQL`, `Spring Boot`, `FastAPI`, `PyTorch`, `Docker`) so both human reviewers and ATS matchers recognize your stack immediately.\n\n## Presenting Projects Effectively",
+      "document": "resume/projects-and-skills-section.md",
+      "category": "Resume",
+      "topic": "Projects and Skills Section Best Practices",
+      "source": "Resume / Projects and Skills Section Best Practices",
+      "chunk_index": 0
+    },
+    {
+      "text": "man reviewers and ATS matchers recognize your stack immediately.\n\n## Presenting Projects Effectively\n\nFor each project include:\n1. **Project Title + Core Stack:** e.g., `CareerForge AI | Java, Spring Boot, React, FastAPI, PostgreSQL`\n2. **What It Does (1 bullet):** Concise explanation of the core capability and architecture.\n3. **Technical Depth (2\u20133 bullets):** Highlight specific algorithms, security controls, database design, caching, or ML pipelines implemented.",
+      "document": "resume/projects-and-skills-section.md",
+      "category": "Resume",
+      "topic": "Projects and Skills Section Best Practices",
+      "source": "Resume / Projects and Skills Section Best Practices",
+      "chunk_index": 1
+    },
+    {
+      "text": "light specific algorithms, security controls, database design, caching, or ML pipelines implemented.\n4. **Verification / Outcome:** Automated test suites, evaluation benchmarks, or live working features.\n\n## Common Mistakes to Avoid\n\n- Listing trivial coursework or basic calculators when stronger projects exist.\n- Repeating the same generic phrasing across every project bullet.\n- Omitting your individual contribution in team projects.",
+      "document": "resume/projects-and-skills-section.md",
+      "category": "Resume",
+      "topic": "Projects and Skills Section Best Practices",
+      "source": "Resume / Projects and Skills Section Best Practices",
+      "chunk_index": 2
+    },
+    {
+      "text": "# Resume Structure\n\n## Ideal Section Ordering for Students & Early-Career Engineers\n\nA clean one-page structure lets recruiters and engineering managers scan your strengths in under 15 seconds:\n\n1. **Header:** Full name, city/country (optional), phone number, professional email, GitHub URL, LinkedIn URL, and portfolio link if live.\n2. **Professional Summary (Optional, 2\u20133 lines):** Highlight your target role, core technical stack, and strongest domain focus (e.g., backend engineering or applied ML).",
+      "document": "resume/resume-structure.md",
+      "category": "Resume",
+      "topic": "Resume Structure",
+      "source": "Resume / Resume Structure",
+      "chunk_index": 0
+    },
+    {
+      "text": "et role, core technical stack, and strongest domain focus (e.g., backend engineering or applied ML).\n3. **Technical Skills:** Group skills logically into clear categories such as `Languages`, `Backend & Frameworks`, `Frontend`, `Databases & Cloud`, and `ML / Data Tools`.\n4. **Experience (Internships / Open Source / Part-Time):** List most recent first with 3\u20134 outcome-focused bullets per role.\n5. **Projects (2\u20133 Strong Projects):** Emphasize architecture, key technical challenges, and stack used.",
+      "document": "resume/resume-structure.md",
+      "category": "Resume",
+      "topic": "Resume Structure",
+      "source": "Resume / Resume Structure",
+      "chunk_index": 1
+    },
+    {
+      "text": "*Projects (2\u20133 Strong Projects):** Emphasize architecture, key technical challenges, and stack used.\n6. **Education:** Degree, university, graduation year, and strong CGPA (if competitive).\n7. **Certifications & Achievements (Concise):** Competitive programming ratings, hackathon placements, or recognized technical certifications.\n\n## Formatting Hygiene",
+      "document": "resume/resume-structure.md",
+      "category": "Resume",
+      "topic": "Resume Structure",
+      "source": "Resume / Resume Structure",
+      "chunk_index": 2
+    },
+    {
+      "text": "amming ratings, hackathon placements, or recognized technical certifications.\n\n## Formatting Hygiene\n\n- Keep length to **1 page** for internships and entry-level roles unless extensive relevant industry experience justifies 2 pages.\n- Use consistent date formats (`Month Year \u2013 Month Year`), clean fonts (`10\u201311pt` body), and balanced margins.",
+      "document": "resume/resume-structure.md",
+      "category": "Resume",
+      "topic": "Resume Structure",
+      "source": "Resume / Resume Structure",
+      "chunk_index": 3
+    }
+  ]
+}

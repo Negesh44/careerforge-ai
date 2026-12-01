@@ -205,3 +205,14 @@ The backend provides DSA progress tracking, topic normalization, weakness scorin
 ### Frontend Route
 
 - Protected route `/dsa` renders the CareerForge **DSA Intelligence** experience (`frontend/src/pages/DsaIntelligence.jsx` backed by `frontend/src/services/dsaApi.js`).
+
+## Step 11 — RAG Career Assistant
+
+Spring Boot exposes a JWT-authenticated Career Assistant gateway that enriches user questions with minimal, user-scoped CareerForge analytics and delegates RAG retrieval + generation to FastAPI (`/api/v1/career/chat`).
+
+### Spring Boot Career Assistant Flow
+
+1. `POST /api/career/chat` validates `CareerChatRequest` (`message` required <= 2000 chars, optional `history` <= 10 turns, optional `topK` 1–10) for `@AuthenticationPrincipal User`.
+2. `CareerContextService` builds minimal non-sensitive user context strictly scoped to `authenticatedUser.getId()` (DSA readiness & weak topics, latest Resume ATS score, verified/extracted skills, latest placement readiness score, and skill-aligned sample job titles—never passwords, emails, secrets, or raw resume dumps).
+3. `CareerAssistantService` sends `{message, top_k, history, user_context}` to FastAPI `/api/v1/career/chat` using a dedicated `ragRestClient` (`rag.service.read-timeout-ms=25000`) and returns `{answer, sources, grounded, userContextUsed}`. Returns HTTP `503` if the ML/RAG service or configured LLM provider is unavailable.
+4. Frontend protected route `/career-assistant` (`frontend/src/pages/CareerAssistant.jsx`, `frontend/src/services/careerAssistantApi.js`) provides a chat interface with starter prompts, keyboard shortcuts (`Enter` / `Shift+Enter`), grounded `Sources`, and personalization badges.
