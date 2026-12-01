@@ -34,7 +34,7 @@ public class MlClientConfig {
     @Qualifier("ragRestClient")
     public RestClient ragRestClient(
         RestClient.Builder builder,
-        @Value("${ml.service.url:http://localhost:8000}") String mlServiceUrl,
+        @Value("${ai.service.url:${ml.service.url:http://localhost:8000}}") String aiServiceUrl,
         @Value("${ml.service.connect-timeout-ms:5000}") int connectTimeoutMs,
         @Value("${rag.service.read-timeout-ms:25000}") int ragReadTimeoutMs
     ) {
@@ -43,7 +43,7 @@ public class MlClientConfig {
         requestFactory.setReadTimeout(Duration.ofMillis(ragReadTimeoutMs));
 
         return builder
-            .baseUrl(mlServiceUrl)
+            .baseUrl(aiServiceUrl)
             .requestFactory(requestFactory)
             .build();
     }

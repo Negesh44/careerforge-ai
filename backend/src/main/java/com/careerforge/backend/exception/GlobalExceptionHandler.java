@@ -20,7 +20,9 @@ public class GlobalExceptionHandler {
         InvalidResumeException.class,
         UnreadableResumeException.class,
         MissingResumeForMatchingException.class,
-        InvalidDsaInputException.class
+        InvalidDsaInputException.class,
+        InvalidInterviewInputException.class,
+        InvalidInterviewStateException.class
     })
     public ResponseEntity<ApiErrorResponse> handleBadResume(RuntimeException ex) {
         return ResponseEntity

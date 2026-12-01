@@ -111,3 +111,15 @@ CareerForge AI includes a modular **Retrieval-Augmented Generation (RAG) Career 
 cd ml
 .\.venv\Scripts\python.exe scripts\ingest_knowledge_base.py
 ```
+
+---
+
+## AI Mock Interview (Step 12)
+
+CareerForge AI includes an interactive, ownership-scoped **AI Mock Interview** workflow:
+
+- **Flow:** React (`/mock-interview`, `/mock-interview/history`) → Spring Boot (`/api/interviews/*`, JWT-authenticated) → FastAPI (`/api/v1/interview/*`) → Structured JSON LLM Output (`question`, `evaluate`, `final-report`).
+- **Supported Types:** `TECHNICAL`, `HR`, `BEHAVIORAL`, `MIXED`.
+- **Supported Target Roles:** `Software Engineer`, `Full Stack Developer`, `Java Developer`, `Python Developer`, `AI/ML Engineer`, `Data Analyst`, `Data Scientist`, `Backend Developer`, `Frontend Developer`.
+- **Session Limits & Scoring:** `3–10` questions (default `5`), max answer length `5000` chars, single retry on malformed JSON or duplicate question with curated non-duplicate fallback, deterministic arithmetic overall score mapped to `NEEDS_MAJOR_IMPROVEMENT` (`0–39`), `DEVELOPING` (`40–59`), `GOOD` (`60–74`), `VERY_GOOD` (`75–89`), and `EXCELLENT` (`90–100`).
+- **Environment Variables:** Uses the configured LLM settings in [`ml/.env.example`](ml/.env.example) (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, optional `LLM_BASE_URL`) and `AI_SERVICE_URL` / `ML_SERVICE_URL` in [`backend/.env.example`](backend/.env.example).

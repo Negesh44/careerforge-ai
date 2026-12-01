@@ -8,6 +8,8 @@ import { Dashboard } from './pages/Dashboard'
 import { DsaIntelligence } from './pages/DsaIntelligence'
 import { JobMatcher } from './pages/JobMatcher'
 import { Login } from './pages/Login'
+import { MockInterview } from './pages/MockInterview'
+import { MockInterviewHistory } from './pages/MockInterviewHistory'
 import { Register } from './pages/Register'
 import { ResumeAnalyzer } from './pages/ResumeAnalyzer'
 
@@ -104,6 +106,22 @@ export function App() {
           element={
             <ProtectedRoute>
               <CareerAssistant />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mock-interview"
+          element={
+            <ProtectedRoute>
+              <MockInterview />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mock-interview/history"
+          element={
+            <ProtectedRoute>
+              <MockInterviewHistory />
             </ProtectedRoute>
           }
         />

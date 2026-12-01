@@ -216,3 +216,21 @@ Spring Boot exposes a JWT-authenticated Career Assistant gateway that enriches u
 2. `CareerContextService` builds minimal non-sensitive user context strictly scoped to `authenticatedUser.getId()` (DSA readiness & weak topics, latest Resume ATS score, verified/extracted skills, latest placement readiness score, and skill-aligned sample job titles—never passwords, emails, secrets, or raw resume dumps).
 3. `CareerAssistantService` sends `{message, top_k, history, user_context}` to FastAPI `/api/v1/career/chat` using a dedicated `ragRestClient` (`rag.service.read-timeout-ms=25000`) and returns `{answer, sources, grounded, userContextUsed}`. Returns HTTP `503` if the ML/RAG service or configured LLM provider is unavailable.
 4. Frontend protected route `/career-assistant` (`frontend/src/pages/CareerAssistant.jsx`, `frontend/src/services/careerAssistantApi.js`) provides a chat interface with starter prompts, keyboard shortcuts (`Enter` / `Shift+Enter`), grounded `Sources`, and personalization badges.
+
+## Step 12 — AI Mock Interview
+
+Spring Boot manages JWT-authenticated, ownership-enforced mock interview sessions backed by the existing `interviews` table (`Interview.java`) and FastAPI AI interview endpoints (`/api/v1/interview/*`).
+
+### Interview Session Model & Security
+
+- **Database Compatibility:** Reuses `interviews` (`id`, `user_id`, `interview_type`, `score`, `feedback`, `created_at`) without altering the schema. Active `IN_PROGRESS` session state is held in memory while completed reports are persisted as JSON in `interviews.feedback` alongside `interviews.score`.
+- **Ownership & Validation:** Every `/api/interviews/*` endpoint scopes lookups to `@AuthenticationPrincipal User` (another user's ID returns `404`). Question counts are bounded to `3–10` (default `5`), types are restricted to `TECHNICAL`, `HR`, `BEHAVIORAL`, `MIXED`, roles are restricted to 9 controlled engineering/data roles, and submitting answers after completion is rejected with HTTP `400`.
+- **Deterministic Performance Levels:** `0–39` → `NEEDS_MAJOR_IMPROVEMENT`, `40–59` → `DEVELOPING`, `60–74` → `GOOD`, `75–89` → `VERY_GOOD`, `90–100` → `EXCELLENT`.
+
+### Endpoints & Frontend Routes
+
+- `POST /api/interviews/start` (`201`): Validates type/role/questionCount, loads non-sensitive `CareerContextService` summary, generates question 1, returns session details.
+- `POST /api/interviews/{id}/answer` (`200`): Evaluates answer and generates the next non-duplicate question if remaining.
+- `POST /api/interviews/{id}/finish` (`200`): Calculates overall average score, generates strengths/weaknesses/recommendations, marks `COMPLETED`, and persists the report.
+- `GET /api/interviews` & `GET /api/interviews/{id}` (`200`): Lists user history and returns full reports.
+- **Frontend Routes:** Protected `/mock-interview` and `/mock-interview/history`. Configuration uses `AI_SERVICE_URL` (falling back to `ML_SERVICE_URL`).

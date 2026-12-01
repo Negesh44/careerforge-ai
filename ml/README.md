@@ -257,3 +257,13 @@ cd ml
   - `LLM_MODEL`, `LLM_API_KEY`, optional `LLM_BASE_URL`, `LLM_TIMEOUT_SECONDS`
   - `RAG_TOP_K`, `RAG_MIN_SCORE`, `RAG_VECTOR_STORE_PATH`, `RAG_EMBEDDING_MODEL`
 
+---
+
+## 18. AI Mock Interview (`ml/src/interview/`)
+
+- **Endpoints:**
+  - `POST /api/v1/interview/question`: Generates a structured JSON question (`question`, `difficulty`, `topic`, `expectedAreas`) tailored to `interview_type`, `target_role`, `user_context`, and previous session Q&A while avoiding duplicates (retries once, then selects a role-appropriate fallback).
+  - `POST /api/v1/interview/evaluate`: Returns structured JSON feedback (`score` `0–100`, `strengths`, `weaknesses`, `feedback`, `improvement`), prioritizing technical correctness for technical rounds and STAR/clarity for HR/behavioral rounds.
+  - `POST /api/v1/interview/final-report`: Computes deterministic arithmetic `overallScore` across answered evaluations and synthesizes `strengths`, `weaknesses`, and `recommendations`.
+- **Error Handling:** Returns HTTP `503` if the LLM provider env vars are not configured, and HTTP `502` if structured JSON remains malformed after a single retry.
+

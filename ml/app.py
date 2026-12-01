@@ -16,6 +16,10 @@ ML_ROOT = Path(__file__).resolve().parent
 if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
+from src.interview.interview_service import (  # noqa: E402
+    InterviewAiEngine,
+    MalformedAiOutputError,
+)
 from src.job_matcher import JobMatcherService, MatcherUnavailableError  # noqa: E402
 from src.ml_service import ModelUnavailableError, PlacementReadinessService  # noqa: E402
 from src.rag.llm_client import LlmClient, LlmConfigurationError, LlmProviderError  # noqa: E402
@@ -157,6 +161,71 @@ class CareerChatResponse(BaseModel):
     sources: list[RagSourceResponse]
 
 
+class InterviewQuestionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    interview_type: Literal["TECHNICAL", "HR", "BEHAVIORAL", "MIXED"]
+    target_role: str = Field(..., min_length=2, max_length=80)
+    question_number: int = Field(..., ge=1, le=10)
+    total_questions: int = Field(..., ge=3, le=10)
+    previous_questions: list[str] = Field(default_factory=list, max_length=10)
+    previous_answers: list[str] = Field(default_factory=list, max_length=10)
+    user_context: UserCareerContext | None = None
+
+
+class InterviewQuestionResponse(BaseModel):
+    question: str
+    difficulty: Literal["EASY", "MEDIUM", "HARD"]
+    topic: str
+    expectedAreas: list[str]
+
+
+class InterviewEvaluateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    interview_type: Literal["TECHNICAL", "HR", "BEHAVIORAL", "MIXED"]
+    target_role: str = Field(..., min_length=2, max_length=80)
+    question: str = Field(..., min_length=1, max_length=2000)
+    answer: str = Field(..., min_length=1, max_length=5000)
+    topic: str | None = Field(default=None, max_length=120)
+    expected_areas: list[str] = Field(default_factory=list, max_length=10)
+    user_context: UserCareerContext | None = None
+
+
+class InterviewEvaluateResponse(BaseModel):
+    score: int = Field(..., ge=0, le=100)
+    strengths: list[str]
+    weaknesses: list[str]
+    feedback: str
+    improvement: str
+
+
+class InterviewQaEvaluationInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str
+    topic: str | None = None
+    score: int = Field(..., ge=0, le=100)
+    strengths: list[str] = Field(default_factory=list)
+    weaknesses: list[str] = Field(default_factory=list)
+
+
+class InterviewFinalReportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    interview_type: Literal["TECHNICAL", "HR", "BEHAVIORAL", "MIXED"]
+    target_role: str = Field(..., min_length=2, max_length=80)
+    qa_evaluations: list[InterviewQaEvaluationInput] = Field(default_factory=list, max_length=10)
+    user_context: UserCareerContext | None = None
+
+
+class InterviewFinalReportResponse(BaseModel):
+    overallScore: int = Field(..., ge=0, le=100)
+    strengths: list[str]
+    weaknesses: list[str]
+    recommendations: list[str]
+
+
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     service = getattr(application.state, "ml_service", None) or PlacementReadinessService()
@@ -211,6 +280,9 @@ async def lifespan(application: FastAPI):
             min_score=min_score,
         )
         application.state.rag_service = rag_service
+
+    if getattr(application.state, "interview_engine", None) is None:
+        application.state.interview_engine = InterviewAiEngine(llm_client=LlmClient())
 
     yield
 
@@ -276,6 +348,23 @@ async def handle_llm_provider_error(_request: Request, exc: LlmProviderError) ->
     return JSONResponse(
         status_code=502,
         content={"message": "Unable to generate a response from the configured LLM provider"},
+    )
+
+
+@app.exception_handler(MalformedAiOutputError)
+async def handle_malformed_ai_output(_request: Request, exc: MalformedAiOutputError) -> JSONResponse:
+    logger.warning("Malformed structured AI output: %s", exc)
+    return JSONResponse(
+        status_code=502,
+        content={"message": "AI service returned malformed structured output"},
+    )
+
+
+@app.exception_handler(ValueError)
+async def handle_value_error(_request: Request, exc: ValueError) -> JSONResponse:
+    return JSONResponse(
+        status_code=400,
+        content={"message": str(exc)},
     )
 
 
@@ -374,3 +463,73 @@ def career_chat_endpoint(
         user_context=user_context,
     )
     return CareerChatResponse(**result)
+
+
+@app.post(
+    "/api/v1/interview/question",
+    response_model=InterviewQuestionResponse,
+    tags=["AI Mock Interview"],
+    summary="Generate the next structured mock interview question",
+)
+def generate_interview_question_endpoint(
+    payload: InterviewQuestionRequest,
+    request: Request,
+) -> InterviewQuestionResponse:
+    engine: InterviewAiEngine = request.app.state.interview_engine
+    user_context = payload.user_context.model_dump(exclude_none=True) if payload.user_context else None
+    result = engine.generate_question(
+        interview_type=payload.interview_type,
+        target_role=payload.target_role,
+        question_number=payload.question_number,
+        total_questions=payload.total_questions,
+        previous_questions=payload.previous_questions,
+        previous_answers=payload.previous_answers,
+        user_context=user_context,
+    )
+    return InterviewQuestionResponse(**result)
+
+
+@app.post(
+    "/api/v1/interview/evaluate",
+    response_model=InterviewEvaluateResponse,
+    tags=["AI Mock Interview"],
+    summary="Evaluate a candidate answer cleanly in structured JSON",
+)
+def evaluate_interview_answer_endpoint(
+    payload: InterviewEvaluateRequest,
+    request: Request,
+) -> InterviewEvaluateResponse:
+    engine: InterviewAiEngine = request.app.state.interview_engine
+    user_context = payload.user_context.model_dump(exclude_none=True) if payload.user_context else None
+    result = engine.evaluate_answer(
+        interview_type=payload.interview_type,
+        target_role=payload.target_role,
+        question=payload.question,
+        answer=payload.answer,
+        topic=payload.topic,
+        expected_areas=payload.expected_areas,
+        user_context=user_context,
+    )
+    return InterviewEvaluateResponse(**result)
+
+
+@app.post(
+    "/api/v1/interview/final-report",
+    response_model=InterviewFinalReportResponse,
+    tags=["AI Mock Interview"],
+    summary="Generate final strengths, weaknesses, and recommendations for a completed interview",
+)
+def generate_interview_final_report_endpoint(
+    payload: InterviewFinalReportRequest,
+    request: Request,
+) -> InterviewFinalReportResponse:
+    engine: InterviewAiEngine = request.app.state.interview_engine
+    user_context = payload.user_context.model_dump(exclude_none=True) if payload.user_context else None
+    evaluations = [item.model_dump() for item in payload.qa_evaluations]
+    result = engine.generate_final_report(
+        interview_type=payload.interview_type,
+        target_role=payload.target_role,
+        qa_evaluations=evaluations,
+        user_context=user_context,
+    )
+    return InterviewFinalReportResponse(**result)
