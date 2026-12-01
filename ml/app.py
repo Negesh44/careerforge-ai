@@ -8,12 +8,13 @@ import sys
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 ML_ROOT = Path(__file__).resolve().parent
 if str(ML_ROOT) not in sys.path:
     sys.path.insert(0, str(ML_ROOT))
 
+from src.job_matcher import JobMatcherService, MatcherUnavailableError  # noqa: E402
 from src.ml_service import ModelUnavailableError, PlacementReadinessService  # noqa: E402
 
 logging.basicConfig(level=logging.INFO)
@@ -63,10 +64,32 @@ class PlacementReadinessResponse(BaseModel):
     recommendations: list[str] = Field(..., description="Actionable preparation recommendations.")
 
 
+class JobMatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    profile_text: str = Field(..., description="Normalized student profile and resume text.")
+    job_description: str = Field(..., description="Target job title and description text.")
+
+    @field_validator("profile_text", "job_description")
+    @classmethod
+    def must_not_be_blank(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Field must not be empty")
+        return stripped
+
+
+class JobMatchResponse(BaseModel):
+    similarity_score: float = Field(..., ge=0.0, le=1.0, description="Clamped cosine similarity (0.0-1.0).")
+    match_percentage: float = Field(..., ge=0.0, le=100.0, description="Semantic match percentage (0.0-100.0).")
+
+
 class HealthResponse(BaseModel):
     status: str
     service: str
     model: str
+    matcher: str
+    matcher_status: str
 
 
 @asynccontextmanager
@@ -77,15 +100,24 @@ async def lifespan(application: FastAPI):
         service.load()
     except ModelUnavailableError as exc:
         logger.error("Startup failed to load ML model: %s", exc)
+
+    matcher_service = getattr(application.state, "job_matcher_service", None) or JobMatcherService()
+    application.state.job_matcher_service = matcher_service
+    if not matcher_service.is_loaded:
+        try:
+            matcher_service.load()
+        except MatcherUnavailableError as exc:
+            logger.error("Startup failed to load Job Matcher model: %s", exc)
+
     yield
 
 
 app = FastAPI(
     title="CareerForge ML Service",
-    version="1.0.0",
+    version="1.1.0",
     description=(
         "CareerForge AI machine learning inference service exposing the trained XGBoost "
-        "placement readiness classification model. Called by the Spring Boot backend."
+        "placement readiness classifier and Sentence Transformer semantic job matcher."
     ),
     lifespan=lifespan,
 )
@@ -108,6 +140,15 @@ async def handle_model_unavailable(_request: Request, exc: ModelUnavailableError
     )
 
 
+@app.exception_handler(MatcherUnavailableError)
+async def handle_matcher_unavailable(_request: Request, exc: MatcherUnavailableError) -> JSONResponse:
+    logger.error("Job matching model unavailable: %s", exc)
+    return JSONResponse(
+        status_code=503,
+        content={"message": "Job matching model is currently unavailable"},
+    )
+
+
 @app.exception_handler(Exception)
 async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
     logger.exception("Unexpected error in ML service: %s", type(exc).__name__)
@@ -123,11 +164,15 @@ async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResp
     tags=["Health"],
     summary="Check ML service health",
 )
-def health_check() -> HealthResponse:
+def health_check(request: Request) -> HealthResponse:
+    matcher_service: JobMatcherService | None = getattr(request.app.state, "job_matcher_service", None)
+    matcher_up = bool(matcher_service and matcher_service.is_loaded)
     return HealthResponse(
         status="UP",
         service="CareerForge ML Service",
         model="placement_readiness_xgb",
+        matcher="all-MiniLM-L6-v2",
+        matcher_status="UP" if matcher_up else "DOWN",
     )
 
 
@@ -148,3 +193,22 @@ def predict_placement_readiness_endpoint(
 
     prediction = service.predict(payload.model_dump())
     return PlacementReadinessResponse(**prediction)
+
+
+@app.post(
+    "/api/v1/matching/job",
+    response_model=JobMatchResponse,
+    tags=["Job Matching"],
+    summary="Compute semantic job match score",
+    description="Encodes profile_text and job_description with Sentence Transformers and computes cosine similarity.",
+)
+def match_job_endpoint(
+    payload: JobMatchRequest,
+    request: Request,
+) -> JobMatchResponse:
+    matcher_service: JobMatcherService = request.app.state.job_matcher_service
+    if not matcher_service.is_loaded:
+        raise MatcherUnavailableError("Job matching model is currently unavailable")
+
+    result = matcher_service.match(payload.profile_text, payload.job_description)
+    return JobMatchResponse(**result)

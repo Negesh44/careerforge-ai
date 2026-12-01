@@ -1,5 +1,7 @@
 package com.careerforge.backend.service;
 
+import com.careerforge.backend.dto.ml.JobMatchRequest;
+import com.careerforge.backend.dto.ml.JobMatchResponse;
 import com.careerforge.backend.dto.ml.MlHealthResponse;
 import com.careerforge.backend.dto.ml.PlacementPredictionRequest;
 import com.careerforge.backend.dto.ml.PlacementPredictionResponse;
@@ -58,6 +60,42 @@ public class MlPredictionService {
             throw new MlInvalidResponseException("Invalid response from ML prediction service");
         } catch (RestClientException ex) {
             log.warn("ML placement readiness request failed: invalid response ({})", ex.getClass().getSimpleName());
+            throw new MlInvalidResponseException("Invalid response from ML prediction service");
+        }
+    }
+
+    public JobMatchResponse matchProfileToJob(String profileText, String jobDescription) {
+        log.debug("ML job matching request started");
+        try {
+            JobMatchResponse response = mlRestClient.post()
+                .uri("/api/v1/matching/job")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new JobMatchRequest(profileText, jobDescription))
+                .retrieve()
+                .body(JobMatchResponse.class);
+
+            if (response == null
+                || response.getSimilarityScore() == null
+                || response.getMatchPercentage() == null) {
+                log.warn("ML job matching request failed: incomplete response payload");
+                throw new MlInvalidResponseException("Invalid response from ML prediction service");
+            }
+
+            return response;
+        } catch (MlServiceUnavailableException | MlInvalidResponseException ex) {
+            throw ex;
+        } catch (ResourceAccessException ex) {
+            log.warn("ML job matching request failed: service unreachable ({})", ex.getClass().getSimpleName());
+            throw new MlServiceUnavailableException("ML prediction service is currently unavailable");
+        } catch (RestClientResponseException ex) {
+            int statusCode = ex.getStatusCode().value();
+            log.warn("ML job matching request failed with HTTP status {}", statusCode);
+            if (statusCode == HttpStatus.SERVICE_UNAVAILABLE.value()) {
+                throw new MlServiceUnavailableException("ML prediction service is currently unavailable");
+            }
+            throw new MlInvalidResponseException("Invalid response from ML prediction service");
+        } catch (RestClientException ex) {
+            log.warn("ML job matching request failed: invalid response ({})", ex.getClass().getSimpleName());
             throw new MlInvalidResponseException("Invalid response from ML prediction service");
         }
     }

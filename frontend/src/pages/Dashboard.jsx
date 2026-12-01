@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FileText, Loader2, LogOut, Sparkles } from 'lucide-react'
+import { Briefcase, FileText, Loader2, LogOut, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/authContext'
 
 export function Dashboard() {
@@ -50,13 +50,20 @@ export function Dashboard() {
           will be added in upcoming steps.
         </p>
 
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/resume-analyzer"
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500"
           >
             <FileText className="h-4 w-4" />
             <span>Open Resume ATS Analyzer</span>
+          </Link>
+          <Link
+            to="/jobs"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
+          >
+            <Briefcase className="h-4 w-4" />
+            <span>AI Job Matcher</span>
           </Link>
         </div>
       </motion.div>

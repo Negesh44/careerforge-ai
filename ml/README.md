@@ -216,3 +216,16 @@ cd ml
 .\.venv\Scripts\pytest.exe -v
 ```
 
+---
+
+## 16. Semantic Job Matcher (`all-MiniLM-L6-v2`)
+
+### Model & Endpoint
+
+- **Model:** Sentence Transformers `all-MiniLM-L6-v2` loaded once at startup via `lifespan` (`ml/src/job_matcher.py`), with an in-memory LRU embedding cache for repeated job descriptions.
+- **Health Check:** `GET /health` reports `matcher: "all-MiniLM-L6-v2"` and `matcher_status: "UP" | "DOWN"`.
+- **Job Matching Endpoint:** `POST /api/v1/matching/job`
+  - Request: `{"profile_text": "...", "job_description": "..."}` (both non-empty; empty strings return HTTP `422`).
+  - Response: `{"similarity_score": 0.0–1.0, "match_percentage": 0.0–100.0}` calculated as clamped cosine similarity `max(0.0, min(1.0, cosine(profile_emb, job_emb)))` × `100`.
+  - Returns HTTP `503` (`{"message": "Job matching model is currently unavailable"}`) if the transformer model is unavailable.
+

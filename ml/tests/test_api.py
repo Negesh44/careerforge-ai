@@ -41,11 +41,12 @@ def test_health_endpoint():
     with TestClient(app) as client:
         response = client.get("/health")
         assert response.status_code == 200
-        assert response.json() == {
-            "status": "UP",
-            "service": "CareerForge ML Service",
-            "model": "placement_readiness_xgb",
-        }
+        data = response.json()
+        assert data["status"] == "UP"
+        assert data["service"] == "CareerForge ML Service"
+        assert data["model"] == "placement_readiness_xgb"
+        assert data["matcher"] == "all-MiniLM-L6-v2"
+        assert data["matcher_status"] in {"UP", "DOWN"}
 
 
 def test_predict_placement_readiness_valid():

@@ -7,8 +7,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,13 +26,51 @@ public class SkillDictionary {
     }
 
     private final List<SkillEntry> entries;
+    private final Map<String, String> aliasLookup;
 
     public SkillDictionary() {
         this.entries = loadFromResource();
+        this.aliasLookup = buildAliasLookup(this.entries);
     }
 
     public List<SkillEntry> getEntries() {
         return entries;
+    }
+
+    public String normalizeSkillName(String rawSkill) {
+        if (rawSkill == null) {
+            return "";
+        }
+        String trimmed = rawSkill.trim();
+        if (trimmed.isEmpty()) {
+            return "";
+        }
+        return aliasLookup.getOrDefault(trimmed.toLowerCase(Locale.ROOT), trimmed);
+    }
+
+    public List<String> normalizeSkills(Collection<String> rawSkills) {
+        if (rawSkills == null || rawSkills.isEmpty()) {
+            return List.of();
+        }
+        Set<String> normalized = new LinkedHashSet<>();
+        for (String skill : rawSkills) {
+            String canonical = normalizeSkillName(skill);
+            if (!canonical.isEmpty()) {
+                normalized.add(canonical);
+            }
+        }
+        return new ArrayList<>(normalized);
+    }
+
+    private Map<String, String> buildAliasLookup(List<SkillEntry> skillEntries) {
+        Map<String, String> map = new HashMap<>();
+        for (SkillEntry entry : skillEntries) {
+            map.put(entry.canonicalName().toLowerCase(Locale.ROOT), entry.canonicalName());
+            for (String alias : entry.aliases()) {
+                map.put(alias.toLowerCase(Locale.ROOT), entry.canonicalName());
+            }
+        }
+        return Collections.unmodifiableMap(map);
     }
 
     private List<SkillEntry> loadFromResource() {

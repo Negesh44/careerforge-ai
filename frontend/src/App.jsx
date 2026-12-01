@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { useAuth } from './context/authContext'
 import { Dashboard } from './pages/Dashboard'
+import { JobMatcher } from './pages/JobMatcher'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
 import { ResumeAnalyzer } from './pages/ResumeAnalyzer'
@@ -77,6 +78,14 @@ export function App() {
           element={
             <ProtectedRoute>
               <ResumeAnalyzer />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/jobs"
+          element={
+            <ProtectedRoute>
+              <JobMatcher />
             </ProtectedRoute>
           }
         />

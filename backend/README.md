@@ -134,3 +134,25 @@ Authenticated users can upload a text-based PDF resume (`application/pdf`, max *
 - Extracted resume text and raw contact values (email/phone/URLs) are never logged or returned.
 - No OCR is performed for image-based PDFs.
 - Because the existing `resumes` schema only stores `file_name`, `file_url`, `resume_score`, and timestamps, detailed analysis breakdowns (`sections`, `skills`, `issues`, `recommendations`) are returned on upload and not yet persisted across `GET /api/resumes`.
+
+---
+
+## AI Job Matcher
+
+> **Disclaimer:** **CareerForge Match Score is a CareerForge ranking metric and is NOT an official recruiter or ATS score. Sample jobs in `sample_jobs.json` are development sample postings and not live openings.**
+
+### How Matching Works
+
+1. **Semantic Matching:** Spring Boot sends the authenticated user's profile text (built from their latest analyzed resume text and normalized skills) and each job description to FastAPI `POST /api/v1/matching/job`, which computes cosine similarity using Sentence Transformers (`all-MiniLM-L6-v2`) and normalizes it to `0–100`.
+2. **Explicit Skill Matching:** Student skills and job `requiredSkills` are normalized via the shared `SkillDictionary` (`JS` → `JavaScript`, `NodeJS` → `Node.js`, `ReactJS` → `React`, `Postgres` → `PostgreSQL`, `ML` → `Machine Learning`) to compute `matchingSkills`, `missingSkills`, and `skillScore`.
+3. **Final Match Score Formula:**
+
+```text
+Final Match Score = 70% Semantic Similarity + 30% Explicit Skill Match
+```
+
+### Job Endpoints
+
+- `GET /api/jobs?page=0&size=10` (Public): returns paginated sample job postings (`max size = 20`).
+- `GET /api/jobs/{id}` (Public): returns one sample job posting.
+- `GET /api/jobs/matches?limit=10` (JWT Required): ranks jobs for the authenticated user (`max limit = 20`), returning `matchScore`, `semanticScore`, `skillScore`, `matchingSkills`, `missingSkills`, explanation, and recommendations. Returns HTTP `400` if no resume has been uploaded/analyzed yet, and HTTP `503` if the ML service is unavailable.

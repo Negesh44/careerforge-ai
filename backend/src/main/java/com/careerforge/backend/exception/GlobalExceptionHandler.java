@@ -16,7 +16,11 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler({InvalidResumeException.class, UnreadableResumeException.class})
+    @ExceptionHandler({
+        InvalidResumeException.class,
+        UnreadableResumeException.class,
+        MissingResumeForMatchingException.class
+    })
     public ResponseEntity<ApiErrorResponse> handleBadResume(RuntimeException ex) {
         return ResponseEntity
             .status(HttpStatus.BAD_REQUEST)

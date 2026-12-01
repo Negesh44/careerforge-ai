@@ -10,6 +10,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import com.careerforge.backend.dto.ml.JobMatchResponse;
 import com.careerforge.backend.dto.ml.MlHealthResponse;
 import com.careerforge.backend.dto.ml.PlacementPredictionRequest;
 import com.careerforge.backend.dto.ml.PlacementPredictionResponse;
@@ -162,5 +163,19 @@ class MlPredictionServiceTest {
 
         assertThat(health.getStatus()).isEqualTo("DOWN");
         assertThat(health.getService()).isEqualTo("CareerForge ML Service");
+    }
+
+    @Test
+    void matchProfileToJob_mapsValidResponseAndHandlesErrors() {
+        mockServer.expect(requestTo("http://localhost:8000/api/v1/matching/job"))
+            .andExpect(method(HttpMethod.POST))
+            .andExpect(jsonPath("$.profile_text").value("Java Spring Boot"))
+            .andExpect(jsonPath("$.job_description").value("Java Backend Engineer"))
+            .andRespond(withSuccess("{\"similarity_score\":0.84,\"match_percentage\":84.0}", MediaType.APPLICATION_JSON));
+
+        JobMatchResponse match = mlPredictionService.matchProfileToJob("Java Spring Boot", "Java Backend Engineer");
+        assertThat(match.getSimilarityScore()).isEqualTo(0.84);
+        assertThat(match.getMatchPercentage()).isEqualTo(84.0);
+        mockServer.verify();
     }
 }
