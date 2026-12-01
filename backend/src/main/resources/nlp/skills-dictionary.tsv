@@ -1,0 +1,44 @@
+# Category	CanonicalName	Aliases (comma-separated)
+Programming	Java	Java
+Programming	Python	Python
+Programming	C	C
+Programming	C++	C++,CPP
+Programming	JavaScript	JavaScript,JS
+Programming	TypeScript	TypeScript,TS
+Frontend	HTML	HTML,HTML5
+Frontend	CSS	CSS,CSS3
+Frontend	React	React,React.js,ReactJS
+Frontend	Angular	Angular,AngularJS
+Frontend	Vue	Vue,Vue.js,VueJS
+Frontend	Tailwind	Tailwind,Tailwind CSS,TailwindCSS
+Backend	Spring Boot	Spring Boot,SpringBoot
+Backend	Node.js	Node.js,NodeJS,Node JS
+Backend	Express	Express,Express.js,ExpressJS
+Backend	Django	Django
+Backend	FastAPI	FastAPI
+Database	PostgreSQL	PostgreSQL,Postgres
+Database	MySQL	MySQL
+Database	MongoDB	MongoDB,Mongo
+Database	Redis	Redis
+AI/ML	Machine Learning	Machine Learning,ML
+AI/ML	Deep Learning	Deep Learning,DL
+AI/ML	TensorFlow	TensorFlow
+AI/ML	PyTorch	PyTorch
+AI/ML	Scikit-learn	Scikit-learn,sklearn,Scikit Learn
+AI/ML	NLP	NLP,Natural Language Processing
+AI/ML	Computer Vision	Computer Vision
+AI/ML	XGBoost	XGBoost
+AI/ML	OpenCV	OpenCV
+Cloud/DevOps	AWS	AWS,Amazon Web Services
+Cloud/DevOps	Azure	Azure,Microsoft Azure
+Cloud/DevOps	GCP	GCP,Google Cloud,Google Cloud Platform
+Cloud/DevOps	Docker	Docker
+Cloud/DevOps	Kubernetes	Kubernetes,K8s
+Cloud/DevOps	Git	Git
+Cloud/DevOps	GitHub	GitHub
+Cloud/DevOps	CI/CD	CI/CD,CICD
+Soft Skills	Communication	Communication
+Soft Skills	Leadership	Leadership
+Soft Skills	Teamwork	Teamwork,Collaboration
+Soft Skills	Problem Solving	Problem Solving
+Soft Skills	Agile	Agile,Scrum

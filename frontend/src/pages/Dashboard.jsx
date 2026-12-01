@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Loader2, LogOut, Sparkles } from 'lucide-react'
+import { FileText, Loader2, LogOut, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/authContext'
 
 export function Dashboard() {
@@ -49,6 +49,16 @@ export function Dashboard() {
           Signed in as <span className="text-slate-200">{user?.email}</span>. Dashboard modules
           will be added in upcoming steps.
         </p>
+
+        <div className="mt-6">
+          <Link
+            to="/resume-analyzer"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500"
+          >
+            <FileText className="h-4 w-4" />
+            <span>Open Resume ATS Analyzer</span>
+          </Link>
+        </div>
       </motion.div>
     </main>
   )

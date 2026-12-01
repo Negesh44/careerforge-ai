@@ -6,6 +6,7 @@ import { useAuth } from './context/authContext'
 import { Dashboard } from './pages/Dashboard'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
+import { ResumeAnalyzer } from './pages/ResumeAnalyzer'
 
 function HomePlaceholder() {
   const { isAuthenticated } = useAuth()
@@ -68,6 +69,14 @@ export function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/resume-analyzer"
+          element={
+            <ProtectedRoute>
+              <ResumeAnalyzer />
             </ProtectedRoute>
           }
         />

@@ -99,3 +99,38 @@ Header: `Authorization: Bearer <JWT>`
   ]
 }
 ```
+
+---
+
+## Resume NLP + ATS Analyzer
+
+> **Disclaimer:** **CareerForge ATS Compatibility Score is an internal heuristic score and is not an official score from any commercial ATS provider.**
+
+### Purpose & Supported Files
+
+Authenticated users can upload a text-based PDF resume (`application/pdf`, max **10 MB**) for Apache PDFBox text extraction, deterministic NLP analysis, and ATS compatibility scoring. Scanned image-only PDFs without extractable text, non-PDF files, empty files, and files over 10 MB are rejected with HTTP `400`.
+
+### Endpoints (JWT Required)
+
+- `POST /api/resumes/upload` (`multipart/form-data`, field `file`): extracts text, runs section/contact/skill/action-verb/quantification analysis, persists supported metadata (`user_id`, `file_name`, `file_url`, `resume_score`) to `resumes`, and returns the full analysis (never returning raw extracted text).
+- `GET /api/resumes`: returns all saved resumes belonging to the authenticated user.
+- `GET /api/resumes/{id}`: returns a saved resume if owned by the authenticated user, or HTTP `404` otherwise.
+- `DELETE /api/resumes/{id}`: deletes a saved resume only if owned by the authenticated user (HTTP `404` otherwise).
+
+### ATS Scoring Categories (0–100)
+
+1. Contact & header (`0–10`)
+2. Resume structure / sections (`0–20`)
+3. Skills relevance (`0–20`)
+4. Experience / projects quality (`0–15`)
+5. Education (`0–10`)
+6. Keywords & repetition check (`0–10`)
+7. Formatting / readability (`0–10`)
+8. Links / contact completeness (`0–5`)
+
+### Security & Known Limitations
+
+- Ownership is enforced strictly via `@AuthenticationPrincipal User` and `ResumeRepository.findByIdAndUserId(...)`; requests for another user's resume return `404 Not Found`.
+- Extracted resume text and raw contact values (email/phone/URLs) are never logged or returned.
+- No OCR is performed for image-based PDFs.
+- Because the existing `resumes` schema only stores `file_name`, `file_url`, `resume_score`, and timestamps, detailed analysis breakdowns (`sections`, `skills`, `issues`, `recommendations`) are returned on upload and not yet persisted across `GET /api/resumes`.
