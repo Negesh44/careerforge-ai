@@ -19,6 +19,7 @@ import com.careerforge.backend.security.JwtAuthenticationFilter;
 import com.careerforge.backend.security.JwtService;
 import com.careerforge.backend.security.SecurityConfig;
 import com.careerforge.backend.service.AuthService;
+import com.careerforge.backend.service.MlPredictionService;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,9 @@ class AuthSecurityWebMvcTest {
 
     @MockitoBean
     private AuthService authService;
+
+    @MockitoBean
+    private MlPredictionService mlPredictionService;
 
     @MockitoBean
     private UserRepository userRepository;

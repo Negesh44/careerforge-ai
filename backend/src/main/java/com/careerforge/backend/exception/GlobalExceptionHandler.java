@@ -28,6 +28,20 @@ public class GlobalExceptionHandler {
             .body(new ApiErrorResponse(ex.getMessage()));
     }
 
+    @ExceptionHandler(MlServiceUnavailableException.class)
+    public ResponseEntity<ApiErrorResponse> handleMlServiceUnavailable(MlServiceUnavailableException ex) {
+        return ResponseEntity
+            .status(HttpStatus.SERVICE_UNAVAILABLE)
+            .body(new ApiErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(MlInvalidResponseException.class)
+    public ResponseEntity<ApiErrorResponse> handleMlInvalidResponse(MlInvalidResponseException ex) {
+        return ResponseEntity
+            .status(HttpStatus.BAD_GATEWAY)
+            .body(new ApiErrorResponse(ex.getMessage()));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
