@@ -1,0 +1,107 @@
+[
+  {
+    "feature": "dsa_problems_solved",
+    "importance": 0.282721,
+    "gain": 20.6836
+  },
+  {
+    "feature": "cgpa",
+    "importance": 0.107102,
+    "gain": 7.8355
+  },
+  {
+    "feature": "backlogs",
+    "importance": 0.063351,
+    "gain": 4.6347
+  },
+  {
+    "feature": "resume_ats_score",
+    "importance": 0.058762,
+    "gain": 4.2989
+  },
+  {
+    "feature": "github_contributions",
+    "importance": 0.052251,
+    "gain": 3.8226
+  },
+  {
+    "feature": "dsa_medium_solved",
+    "importance": 0.048119,
+    "gain": 3.5204
+  },
+  {
+    "feature": "average_interview_score",
+    "importance": 0.035095,
+    "gain": 2.5675
+  },
+  {
+    "feature": "projects_count",
+    "importance": 0.034385,
+    "gain": 2.5156
+  },
+  {
+    "feature": "internships_count",
+    "importance": 0.030653,
+    "gain": 2.2425
+  },
+  {
+    "feature": "github_repositories",
+    "importance": 0.030572,
+    "gain": 2.2366
+  },
+  {
+    "feature": "dsa_hard_solved",
+    "importance": 0.027558,
+    "gain": 2.0161
+  },
+  {
+    "feature": "communication_score",
+    "importance": 0.02709,
+    "gain": 1.9819
+  },
+  {
+    "feature": "major_projects_count",
+    "importance": 0.027089,
+    "gain": 1.9818
+  },
+  {
+    "feature": "aptitude_average_score",
+    "importance": 0.02678,
+    "gain": 1.9592
+  },
+  {
+    "feature": "technical_skills_count",
+    "importance": 0.026685,
+    "gain": 1.9523
+  },
+  {
+    "feature": "attendance_percentage",
+    "importance": 0.022595,
+    "gain": 1.653
+  },
+  {
+    "feature": "mock_interviews",
+    "importance": 0.02257,
+    "gain": 1.6512
+  },
+  {
+    "feature": "dsa_contest_rating",
+    "importance": 0.02249,
+    "gain": 1.6454
+  },
+  {
+    "feature": "aptitude_tests_taken",
+    "importance": 0.019648,
+    "gain": 1.4374
+  },
+  {
+    "feature": "dsa_easy_solved",
+    "importance": 0.01961,
+    "gain": 1.4346
+  },
+  {
+    "feature": "certifications_count",
+    "importance": 0.014874,
+    "gain": 1.0882
+  }
+]
