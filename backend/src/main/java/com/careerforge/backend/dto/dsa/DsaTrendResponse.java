@@ -11,6 +11,10 @@ import lombok.NoArgsConstructor;
 @Builder
 public class DsaTrendResponse {
     private String week;
+    private int problemsAttempted;
     private int problemsSolved;
+    private int easySolved;
+    private int mediumSolved;
+    private int hardSolved;
     private double averageTimeMinutes;
 }

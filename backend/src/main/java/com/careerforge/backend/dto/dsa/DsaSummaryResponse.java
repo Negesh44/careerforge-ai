@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 public class DsaSummaryResponse {
     private int totalProblems;
     private int solvedProblems;
+    private int unsolvedProblems;
     private int easySolved;
     private int mediumSolved;
     private int hardSolved;
@@ -21,5 +22,6 @@ public class DsaSummaryResponse {
     private int currentStreakDays;
     private int dsaReadinessScore;
     private String readinessLevel;
+    private String readinessExplanation;
     private List<String> weakTopics;
 }

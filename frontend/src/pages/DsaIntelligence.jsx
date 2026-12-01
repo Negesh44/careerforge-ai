@@ -63,6 +63,7 @@ const CLASSIFICATION_BADGES = {
   STRONG: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
   MODERATE: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
   WEAK: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+  INSUFFICIENT_DATA: 'border-slate-600 bg-slate-800/80 text-slate-300',
 }
 
 const READINESS_BADGES = {
@@ -78,9 +79,10 @@ const DIFFICULTY_BADGES = {
   HARD: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
 }
 
-function getTopicBarColor(classification) {
-  if (classification === 'STRONG') return '#10b981'
-  if (classification === 'MODERATE') return '#f59e0b'
+function getTopicBarColor(status) {
+  if (status === 'STRONG') return '#10b981'
+  if (status === 'MODERATE') return '#f59e0b'
+  if (status === 'INSUFFICIENT_DATA') return '#64748b'
   return '#f43f5e'
 }
 
@@ -155,7 +157,7 @@ export function DsaIntelligence() {
   }, [problems, filterTopic, filterDifficulty, filterSolved])
 
   const weakTopicCards = useMemo(
-    () => topics.filter((item) => item.classification === 'WEAK'),
+    () => topics.filter((item) => (item.status || item.classification) === 'WEAK').slice(0, 5),
     [topics],
   )
 
@@ -230,7 +232,7 @@ export function DsaIntelligence() {
               <div>
                 <h1 className="text-xl font-semibold text-white">DSA Intelligence</h1>
                 <p className="text-xs text-slate-400">
-                  Weakness detection, consistency tracking, and personalized practice guidance
+                  Track your problem-solving progress and identify where to improve.
                 </p>
               </div>
             </div>
@@ -248,7 +250,7 @@ export function DsaIntelligence() {
         </div>
 
         <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-4 py-3 text-xs text-indigo-200">
-          DSA weakness and readiness scores are CareerForge analytical metrics, not scientifically validated assessments.
+          DSA weakness and readiness scores use a deterministic CareerForge analytical formula, not an LLM prediction or scientifically validated assessment.
         </div>
 
         {error && (
@@ -403,7 +405,7 @@ export function DsaIntelligence() {
                 </div>
                 <h2 className="text-lg font-semibold text-white">No DSA Activity Yet</h2>
                 <p className="mt-2 max-w-md text-sm text-slate-400">
-                  Start solving problems to build your DSA intelligence profile.
+                  Start solving problems to unlock your DSA intelligence.
                 </p>
               </div>
             ) : (
@@ -470,6 +472,36 @@ export function DsaIntelligence() {
                   </div>
                 </div>
 
+                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-white">DSA Readiness Overview</h3>
+                      <p className="mt-0.5 text-xs text-slate-400">
+                        {summary.readinessExplanation ||
+                          'Calculated deterministically from solve rate, topic coverage, difficulty distribution, speed, and recent consistency.'}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-lg font-bold text-white">
+                        {summary.dsaReadinessScore} / 100
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                          READINESS_BADGES[summary.readinessLevel] || READINESS_BADGES.BEGINNER
+                        }`}
+                      >
+                        {summary.readinessLevel}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300"
+                      style={{ width: `${Math.min(100, Math.max(0, summary.dsaReadinessScore || 0))}%` }}
+                    />
+                  </div>
+                </div>
+
                 <div className="grid gap-6 xl:grid-cols-2">
                   <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
                     <div className="mb-4 flex items-center justify-between">
@@ -517,7 +549,7 @@ export function DsaIntelligence() {
                         <TrendingUp className="h-4 w-4 text-indigo-400" />
                         <h3 className="text-sm font-semibold text-white">Weekly Progress Trend</h3>
                       </div>
-                      <span className="text-xs text-slate-400">Solved & avg minutes</span>
+                      <span className="text-xs text-slate-400">Attempted vs solved</span>
                     </div>
                     {trends.length === 0 ? (
                       <div className="flex h-64 items-center justify-center text-sm text-slate-400">
@@ -529,7 +561,7 @@ export function DsaIntelligence() {
                           <LineChart data={trends} margin={{ top: 8, right: 12, left: -16, bottom: 8 }}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                             <XAxis dataKey="week" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                            <YAxis allowDecimals={false} tick={{ fill: '#94a3b8', fontSize: 11 }} />
                             <Tooltip
                               contentStyle={{
                                 backgroundColor: '#0f172a',
@@ -541,19 +573,20 @@ export function DsaIntelligence() {
                             />
                             <Line
                               type="monotone"
+                              dataKey="problemsAttempted"
+                              name="Problems Attempted"
+                              stroke="#94a3b8"
+                              strokeWidth={2}
+                              strokeDasharray="4 4"
+                              dot={{ r: 3, fill: '#94a3b8' }}
+                            />
+                            <Line
+                              type="monotone"
                               dataKey="problemsSolved"
                               name="Problems Solved"
                               stroke="#6366f1"
                               strokeWidth={2.5}
                               dot={{ r: 4, fill: '#6366f1' }}
-                            />
-                            <Line
-                              type="monotone"
-                              dataKey="averageTimeMinutes"
-                              name="Avg Time (min)"
-                              stroke="#10b981"
-                              strokeWidth={2}
-                              dot={{ r: 3, fill: '#10b981' }}
                             />
                           </LineChart>
                         </ResponsiveContainer>
@@ -568,43 +601,78 @@ export function DsaIntelligence() {
 
         {hasHistory && (
           <>
+            {weakTopicCards.length > 0 && (
+              <div className="rounded-2xl border border-rose-500/25 bg-slate-900/70 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-base font-semibold text-white">Weak Topics Highlight</h2>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Up to your top 5 weakest topics (only topics with at least 2 attempts are flagged).
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {weakTopicCards.map((item) => (
+                    <div
+                      key={item.topic}
+                      className="rounded-xl border border-rose-500/30 bg-rose-500/5 p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-semibold text-white">{item.topic}</h3>
+                        <span className="rounded-full border border-rose-500/30 bg-rose-500/15 px-2 py-0.5 text-[11px] font-medium text-rose-200">
+                          Weakness {item.weaknessScore}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs text-slate-300">
+                        {item.weaknessReason || 'Low solve rate or efficiency relative to target mastery.'}
+                      </p>
+                      <p className="mt-2 text-[11px] text-slate-400">
+                        Recommended next difficulty:{' '}
+                        <span className="font-semibold text-indigo-300">
+                          {item.recommendedDifficulty || 'EASY'}
+                        </span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-                <h2 className="text-base font-semibold text-white">Topic Breakdown & Weak Spots</h2>
+                <h2 className="text-base font-semibold text-white">Topic Performance</h2>
                 <p className="mt-1 text-xs text-slate-400">
                   Weakness score combines solve rate, time spent, attempts, recency, and difficulty depth.
                 </p>
 
-                {weakTopicCards.length > 0 && (
-                  <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
-                    Focus areas right now: {weakTopicCards.map((item) => item.topic).join(', ')}
-                  </div>
-                )}
-
                 <div className="mt-4 space-y-3">
-                  {topics.map((item) => (
-                    <div
-                      key={item.topic}
-                      className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-white">{item.topic}</p>
-                        <p className="text-xs text-slate-400">
-                          {item.solved}/{item.attempted} solved · {item.solveRate}% · Avg {item.averageTimeMinutes} min
-                        </p>
+                  {topics.map((item) => {
+                    const statusLabel = item.status || item.classification || 'MODERATE'
+                    return (
+                      <div
+                        key={item.topic}
+                        className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"
+                      >
+                        <div>
+                          <p className="text-sm font-medium text-white">{item.topic}</p>
+                          <p className="text-xs text-slate-400">
+                            {item.solved}/{item.totalProblems ?? item.attempted} solved · {item.solveRate}% · Avg{' '}
+                            {item.averageTimeMinutes} min · {item.averageAttempts ?? 1} attempts
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-slate-400">Weakness {item.weaknessScore}</span>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                              CLASSIFICATION_BADGES[statusLabel] || CLASSIFICATION_BADGES.MODERATE
+                            }`}
+                          >
+                            {statusLabel}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-slate-400">Weakness {item.weaknessScore}</span>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                            CLASSIFICATION_BADGES[item.classification] || CLASSIFICATION_BADGES.MODERATE
-                          }`}
-                        >
-                          {item.classification}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
 

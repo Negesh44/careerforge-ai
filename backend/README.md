@@ -161,7 +161,7 @@ Final Match Score = 70% Semantic Similarity + 30% Explicit Skill Match
 
 The backend provides DSA progress tracking, topic normalization, weakness scoring, readiness analytics, weekly trend tracking, and deterministic practice recommendations without modifying the existing Supabase schema.
 
-> **Disclaimer:** DSA weakness and readiness scores are CareerForge analytical metrics, not scientifically validated assessments.
+> **Disclaimer:** This is a deterministic CareerForge analytical scoring system, **not** an LLM prediction or scientifically validated assessment.
 
 ### DSA Data Model & Limitations
 
@@ -197,7 +197,11 @@ The backend provides DSA progress tracking, topic normalization, weakness scorin
 
 - `POST /api/dsa/problems`: records a problem attempt (`problemName`, `topic`, `difficulty`, `solved`, `attempts >= 1`, `timeTakenMinutes >= 0`), updates `dsa_progress`, and returns HTTP `201`.
 - `GET /api/dsa/problems?topic=&difficulty=&solved=`: lists problem records for the authenticated user with optional topic, difficulty, and solved filters.
-- `GET /api/dsa/summary`: returns total/solved counts, Easy/Medium/Hard solved counts, solve rate, average time, streak days, DSA readiness score, readiness level, and weak topics.
-- `GET /api/dsa/topics`: returns per-topic metrics, weakness score, and `STRONG`/`MODERATE`/`WEAK` classification.
+- `GET /api/dsa/summary`: returns total/solved/unsolved counts, Easy/Medium/Hard solved counts, solve rate, average time, streak days, DSA readiness score, readiness level, explanation, and weak topics.
+- `GET /api/dsa/topics`: returns per-topic metrics (`totalProblems`, `solved`, `solveRate`, `averageTimeMinutes`, `averageAttempts`, `weaknessScore`, `status`: `INSUFFICIENT_DATA`/`STRONG`/`MODERATE`/`WEAK`, `weaknessReason`, and `recommendedDifficulty`). Single-attempt topics return `INSUFFICIENT_DATA` so topics are never flagged weak solely from insufficient history.
 - `GET /api/dsa/recommendations`: returns prioritized deterministic recommendations (`HIGH`/`MEDIUM`/`LOW`, topic, target difficulty, problem count, reason, and actionable advice).
-- `GET /api/dsa/trends`: returns Monday-anchored weekly problem solved counts and average completion time.
+- `GET /api/dsa/trends`: returns Monday-anchored weekly `problemsAttempted`, `problemsSolved`, `easySolved`/`mediumSolved`/`hardSolved`, and `averageTimeMinutes`.
+
+### Frontend Route
+
+- Protected route `/dsa` renders the CareerForge **DSA Intelligence** experience (`frontend/src/pages/DsaIntelligence.jsx` backed by `frontend/src/services/dsaApi.js`).

@@ -80,15 +80,23 @@ public class DsaAnalyticsService {
                 recentSolvedCount,
                 onlyEasySolved
             );
+            String status = classifyWeakness(attempted, weakness);
+            String reason = buildWeaknessReason(status, solveRate, avgTime, avgAttempts, recentSolvedCount, onlyEasySolved);
+            String recDifficulty = recommendTopicDifficulty(status, solveRate, solved, onlyEasySolved);
 
             result.add(DsaTopicPerformance.builder()
                 .topic(topic)
+                .totalProblems(attempted)
                 .attempted(attempted)
                 .solved(solved)
                 .solveRate(solveRate)
                 .averageTimeMinutes(avgTime)
+                .averageAttempts(roundOneDecimal(avgAttempts))
                 .weaknessScore(weakness)
-                .classification(classifyWeakness(weakness))
+                .status(status)
+                .classification(status)
+                .weaknessReason(reason)
+                .recommendedDifficulty(recDifficulty)
                 .build());
         }
 
@@ -113,14 +121,23 @@ public class DsaAnalyticsService {
                 ? 1L : 0L;
 
             int weakness = computeWeaknessScore(attempted, solved, avgTime, 1.0, recentSolved, false);
+            String status = classifyWeakness(attempted, weakness);
+            String reason = buildWeaknessReason(status, solveRate, avgTime, 1.0, recentSolved, false);
+            String recDifficulty = recommendTopicDifficulty(status, solveRate, solved, false);
+
             result.add(DsaTopicPerformance.builder()
                 .topic(row.getTopic())
+                .totalProblems(attempted)
                 .attempted(attempted)
                 .solved(solved)
                 .solveRate(solveRate)
                 .averageTimeMinutes(avgTime)
+                .averageAttempts(1.0)
                 .weaknessScore(weakness)
-                .classification(classifyWeakness(weakness))
+                .status(status)
+                .classification(status)
+                .weaknessReason(reason)
+                .recommendedDifficulty(recDifficulty)
                 .build());
         }
 
@@ -129,6 +146,15 @@ public class DsaAnalyticsService {
         return result;
     }
 
+    /**
+     * Deterministic topic weakness formula (0-100, higher = weaker):
+     *   45 * (1 - solveRatio)                           [solve rate penalty]
+     * + 25 * min(averageTimeMinutes / 60, 1)            [time efficiency penalty]
+     * + 15 * min(max(averageAttempts - 1, 0) / 3, 1)    [retry/struggle penalty]
+     * + (recentSolvedCount > 0 ? 0 : 8)                 [14-day recency penalty]
+     * + 7 * (1 - min(solved / 5, 1))                    [low solved-volume penalty]
+     * + (onlyEasySolved ? 8 : 0)                        [difficulty plateau penalty]
+     */
     public int computeWeaknessScore(
         int attempted,
         int solved,
@@ -164,6 +190,62 @@ public class DsaAnalyticsService {
         return "STRONG";
     }
 
+    public String classifyWeakness(int attempted, int weaknessScore) {
+        if (attempted < 2) {
+            return "INSUFFICIENT_DATA";
+        }
+        return classifyWeakness(weaknessScore);
+    }
+
+    private String buildWeaknessReason(
+        String status,
+        double solveRate,
+        double avgTime,
+        double avgAttempts,
+        long recentSolvedCount,
+        boolean onlyEasySolved
+    ) {
+        if ("INSUFFICIENT_DATA".equals(status)) {
+            return "Attempted only once so far — solve a few more problems for a reliable signal.";
+        }
+        if ("STRONG".equals(status)) {
+            return "Consistent solve rate and healthy solving efficiency across recent practice.";
+        }
+        List<String> reasons = new ArrayList<>();
+        if (solveRate < 60.0) {
+            reasons.add("low solve rate (" + solveRate + "%)");
+        }
+        if (avgTime > 35.0) {
+            reasons.add("high solving time (" + avgTime + " min)");
+        }
+        if (avgAttempts > 2.0) {
+            reasons.add("multiple retries (" + roundOneDecimal(avgAttempts) + " attempts)");
+        }
+        if (recentSolvedCount == 0) {
+            reasons.add("no recent solved activity");
+        }
+        if (onlyEasySolved) {
+            reasons.add("only Easy problems solved so far");
+        }
+        if (reasons.isEmpty()) {
+            return "Moderate performance — steady mixed-difficulty practice will improve mastery.";
+        }
+        return "Driven by " + String.join(", ", reasons) + ".";
+    }
+
+    private String recommendTopicDifficulty(String status, double solveRate, int solved, boolean onlyEasySolved) {
+        if ("INSUFFICIENT_DATA".equals(status)) {
+            return solved == 0 ? "EASY" : "MEDIUM";
+        }
+        if ("WEAK".equals(status) || solveRate < 55.0 || solved == 0) {
+            return "EASY";
+        }
+        if ("STRONG".equals(status) && !onlyEasySolved) {
+            return "HARD";
+        }
+        return "MEDIUM";
+    }
+
     public DsaSummaryResponse computeSummaryFromProblems(
         List<DsaProblemResponse> problems,
         List<DsaTopicPerformance> topics
@@ -172,6 +254,7 @@ public class DsaAnalyticsService {
             return DsaSummaryResponse.builder()
                 .totalProblems(0)
                 .solvedProblems(0)
+                .unsolvedProblems(0)
                 .easySolved(0)
                 .mediumSolved(0)
                 .hardSolved(0)
@@ -180,6 +263,7 @@ public class DsaAnalyticsService {
                 .currentStreakDays(0)
                 .dsaReadinessScore(0)
                 .readinessLevel("BEGINNER")
+                .readinessExplanation("Log your first problem attempts to compute your deterministic CareerForge DSA readiness score.")
                 .weakTopics(List.of())
                 .build();
         }
@@ -223,9 +307,11 @@ public class DsaAnalyticsService {
             .map(DsaTopicPerformance::getTopic)
             .toList();
 
+        String readinessLevel = classifyReadinessLevel(readiness);
         return DsaSummaryResponse.builder()
             .totalProblems(total)
             .solvedProblems(solved)
+            .unsolvedProblems(Math.max(0, total - solved))
             .easySolved(easySolved)
             .mediumSolved(mediumSolved)
             .hardSolved(hardSolved)
@@ -233,7 +319,8 @@ public class DsaAnalyticsService {
             .averageTimeMinutes(avgTime)
             .currentStreakDays(streakDays)
             .dsaReadinessScore(readiness)
-            .readinessLevel(classifyReadinessLevel(readiness))
+            .readinessLevel(readinessLevel)
+            .readinessExplanation(buildReadinessExplanation(readinessLevel, solved, mediumSolved, hardSolved, distinctSolvedTopics, activeDaysLast14))
             .weakTopics(weakTopics)
             .build();
     }
@@ -277,9 +364,11 @@ public class DsaAnalyticsService {
             .map(DsaTopicPerformance::getTopic)
             .toList();
 
+        String readinessLevel = classifyReadinessLevel(readiness);
         return DsaSummaryResponse.builder()
             .totalProblems(total)
             .solvedProblems(solved)
+            .unsolvedProblems(Math.max(0, total - solved))
             .easySolved(0)
             .mediumSolved(0)
             .hardSolved(0)
@@ -287,7 +376,8 @@ public class DsaAnalyticsService {
             .averageTimeMinutes(avgTime)
             .currentStreakDays(0)
             .dsaReadinessScore(readiness)
-            .readinessLevel(classifyReadinessLevel(readiness))
+            .readinessLevel(readinessLevel)
+            .readinessExplanation(buildReadinessExplanation(readinessLevel, solved, 0, 0, distinctSolvedTopics, Math.min(activeTopicUpdates, 7L)))
             .weakTopics(weakTopics)
             .build();
     }
@@ -342,17 +432,47 @@ public class DsaAnalyticsService {
         List<DsaTrendResponse> trends = new ArrayList<>(byWeek.size());
         for (Map.Entry<LocalDate, List<DsaProblemResponse>> entry : byWeek.entrySet()) {
             List<DsaProblemResponse> list = entry.getValue();
-            int solved = (int) list.stream().filter(DsaProblemResponse::isSolved).count();
+            int attempted = list.size();
+            int solved = 0;
+            int easy = 0;
+            int medium = 0;
+            int hard = 0;
+            for (DsaProblemResponse p : list) {
+                if (p.isSolved()) {
+                    solved++;
+                    if ("EASY".equals(p.getDifficulty())) easy++;
+                    else if ("MEDIUM".equals(p.getDifficulty())) medium++;
+                    else if ("HARD".equals(p.getDifficulty())) hard++;
+                }
+            }
             double avgTime = roundOneDecimal(
                 list.stream().mapToDouble(DsaProblemResponse::getTimeTakenMinutes).average().orElse(0.0)
             );
             trends.add(DsaTrendResponse.builder()
                 .week(entry.getKey().toString())
+                .problemsAttempted(attempted)
                 .problemsSolved(solved)
+                .easySolved(easy)
+                .mediumSolved(medium)
+                .hardSolved(hard)
                 .averageTimeMinutes(avgTime)
                 .build());
         }
         return trends;
+    }
+
+    private String buildReadinessExplanation(
+        String level,
+        int solved,
+        int mediumSolved,
+        int hardSolved,
+        int distinctSolvedTopics,
+        long activeDaysLast14
+    ) {
+        return String.format(
+            "%s readiness based on %d solved problems across %d topic(s) (%d Medium, %d Hard) and %d active day(s) in the last 2 weeks.",
+            level, solved, distinctSolvedTopics, mediumSolved, hardSolved, activeDaysLast14
+        );
     }
 
     private int computeStreakDays(List<DsaProblemResponse> problems) {

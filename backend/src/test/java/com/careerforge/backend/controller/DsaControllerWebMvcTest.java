@@ -132,13 +132,15 @@ class DsaControllerWebMvcTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.totalProblems").value(2))
             .andExpect(jsonPath("$.solvedProblems").value(1))
+            .andExpect(jsonPath("$.unsolvedProblems").value(1))
             .andExpect(jsonPath("$.easySolved").value(1))
             .andExpect(jsonPath("$.solveRate").value(50.0));
 
         mockMvc.perform(get("/api/dsa/topics")
                 .header("Authorization", "Bearer " + tokenA))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.length()").value(2));
+            .andExpect(jsonPath("$.length()").value(2))
+            .andExpect(jsonPath("$[0].status").value("INSUFFICIENT_DATA"));
 
         mockMvc.perform(get("/api/dsa/recommendations")
                 .header("Authorization", "Bearer " + tokenA))
@@ -150,6 +152,7 @@ class DsaControllerWebMvcTest {
                 .header("Authorization", "Bearer " + tokenA))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].problemsAttempted").value(2))
             .andExpect(jsonPath("$[0].problemsSolved").value(1));
     }
 

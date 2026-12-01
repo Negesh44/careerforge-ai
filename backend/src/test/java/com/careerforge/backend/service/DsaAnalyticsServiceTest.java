@@ -116,11 +116,15 @@ class DsaAnalyticsServiceTest {
         List<DsaTrendResponse> trends = analyticsService.computeWeeklyTrendsFromProblems(problems);
 
         assertThat(topics.get(0).getTopic()).isEqualTo("Dynamic Programming");
+        assertThat(topics.get(0).getStatus()).isEqualTo("WEAK");
         assertThat(topics.get(0).getClassification()).isEqualTo("WEAK");
+        assertThat(topics.get(0).getTotalProblems()).isEqualTo(2);
+        assertThat(topics.get(0).getAverageAttempts()).isEqualTo(3.5);
         assertThat(topics.get(1).getTopic()).isEqualTo("Arrays");
-        assertThat(topics.get(1).getClassification()).isEqualTo("STRONG");
+        assertThat(topics.get(1).getStatus()).isEqualTo("STRONG");
 
         assertThat(summary.getCurrentStreakDays()).isEqualTo(2);
+        assertThat(summary.getUnsolvedProblems()).isEqualTo(2);
         assertThat(summary.getEasySolved()).isEqualTo(1);
         assertThat(summary.getMediumSolved()).isEqualTo(3);
         assertThat(summary.getHardSolved()).isEqualTo(1);
@@ -129,6 +133,20 @@ class DsaAnalyticsServiceTest {
         assertThat(recs).anyMatch(r -> "Dynamic Programming".equals(r.getTopic()) && "HIGH".equals(r.getPriority()));
         assertThat(trends).hasSize(2);
         assertThat(trends.get(0).getWeek()).isEqualTo("2026-11-23");
+        assertThat(trends.get(0).getProblemsAttempted()).isEqualTo(1);
+        assertThat(trends.get(0).getProblemsSolved()).isEqualTo(1);
+        assertThat(trends.get(0).getEasySolved()).isEqualTo(1);
         assertThat(trends.get(1).getWeek()).isEqualTo("2026-11-30");
+        assertThat(trends.get(1).getProblemsAttempted()).isEqualTo(6);
+        assertThat(trends.get(1).getProblemsSolved()).isEqualTo(4);
+
+        // Single-attempt topic should report INSUFFICIENT_DATA instead of WEAK
+        List<DsaProblemResponse> singleAttempt = List.of(
+            DsaProblemResponse.builder().id(UUID.randomUUID()).problemName("Burst Balloons")
+                .topic("Graphs").difficulty("HARD").solved(false).attempts(2).timeTakenMinutes(50.0)
+                .solvedAt(today).build()
+        );
+        List<DsaTopicPerformance> singleTopic = analyticsService.computeTopicPerformanceFromProblems(singleAttempt);
+        assertThat(singleTopic.get(0).getStatus()).isEqualTo("INSUFFICIENT_DATA");
     }
 }
